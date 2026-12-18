@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zayanandahmed-bit.github.io/vefive/sitemap.xml

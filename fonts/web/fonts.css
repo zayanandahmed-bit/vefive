@@ -1,0 +1,63 @@
+/**
+ * VEFIVE — webfont declarations
+ *
+ * Replaces Monotype's generated `_monotype-original.css`, which declared every
+ * weight as a SEPARATE font-family ("BTSteinhartBold", "BTSteinhartMedium"…).
+ * That would force a font-family swap to change weight, which breaks normal CSS,
+ * breaks <strong>, and breaks the variable-weight animations we want later.
+ *
+ * Here: two families, real weight values, and font-display: swap.
+ *
+ * LICENCE — BT Steinhart by BeauType, licensed via MyFonts to Vefive Ltd.
+ * Webfont licence is ANNUAL and covers a SINGLE DOMAIN at 10,000 pageviews/month.
+ * Do not redistribute these files or commit them to a public repository.
+ */
+
+/* ─── DISPLAY — BT Steinhart ──────────────────────────────────────────── */
+
+@font-face {
+  font-family: "BT Steinhart";
+  src: url("./BTSteinhartRegular/font.woff2") format("woff2"),
+       url("./BTSteinhartRegular/font.woff")  format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BT Steinhart";
+  src: url("./BTSteinhartMedium/font.woff2") format("woff2"),
+       url("./BTSteinhartMedium/font.woff")  format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BT Steinhart";
+  src: url("./BTSteinhartSemiBold/font.woff2") format("woff2"),
+       url("./BTSteinhartSemiBold/font.woff")  format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BT Steinhart";
+  src: url("./BTSteinhartBold/font.woff2") format("woff2"),
+       url("./BTSteinhartBold/font.woff")  format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── LABELS — BT Steinhart Mono ──────────────────────────────────────── */
+
+@font-face {
+  font-family: "BT Steinhart Mono";
+  src: url("./BTSteinhartRegularMono/font.woff2") format("woff2"),
+       url("./BTSteinhartRegularMono/font.woff")  format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,1539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vefive | Road, Air &amp; Ocean Freight and Logistics</title>
+<meta name="description" content="Reliable road, air and ocean freight, warehousing and customs from Vefive. Real-time tracking, one dedicated contact and a quote within hours.">
+<link rel="canonical" href="https://zayanandahmed-bit.github.io/vefive/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vefive | Road, Air &amp; Ocean Freight and Logistics">
+<meta property="og:description" content="Reliable road, air and ocean freight, warehousing and customs from Vefive. Real-time tracking, one dedicated contact and a quote within hours.">
+<meta property="og:url" content="https://zayanandahmed-bit.github.io/vefive/">
+<meta property="og:image" content="https://zayanandahmed-bit.github.io/vefive/video/frames4/0120.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","@id":"https://zayanandahmed-bit.github.io/vefive/#org","name":"Vefive Ltd","alternateName":"Vefive","url":"https://zayanandahmed-bit.github.io/vefive/","logo":"https://zayanandahmed-bit.github.io/vefive/video/frames4/0120.jpg","description":"UK logistics company providing road, air and ocean freight, warehousing, customs clearance and project cargo, with real-time tracking and one dedicated contact.","areaServed":"Worldwide","address":{"@type":"PostalAddress","addressCountry":"GB"},
+"hasOfferCatalog":{"@type":"OfferCatalog","name":"Freight and logistics services","itemListElement":[
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Road freight"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Air freight"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ocean freight"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Warehousing"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Customs clearance"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Project cargo"}}]}}
+</script>
+
+<link rel="stylesheet" href="./fonts/web/fonts.css">
+<link rel="stylesheet" href="./tokens.css">
+
+<style>
+body { background: var(--m-black); color: var(--m-white); }
+
+.journey { position: relative; height: calc(100vh + var(--travel)); --travel: 450vh; }
+.stage   { position: sticky; top: 0; height: 100vh; overflow: hidden;
+           display: grid; grid-template-rows: auto 1fr auto; --p1: 0; --p2: 0; }
+
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%;
+                display: block; }
+#globe    { z-index: 0; }
+#descent  { z-index: 1; }
+#vidcanvas { z-index: 2; display: none; }
+
+.stage::before {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(100deg, #101112 22%, #101112CC 42%, transparent 68%);
+  opacity: calc(1 - var(--p1) * 1.4);
+}
+
+.layer { position: relative; z-index: 4; padding: 0 var(--container--padding); }
+
+.mid, .base { opacity: clamp(0, calc(1 - var(--p1) * 2.2), 1);
+              transform: translateY(calc(var(--p1) * -60px)); }
+.top        { opacity: clamp(0, calc(1 - var(--p1) * 1.8), 1); }
+
+.top { display: flex; align-items: center; justify-content: space-between;
+       padding-top: 2rem; padding-bottom: 2rem; gap: 2rem; }
+.wordmark { font-family: var(--font--heading); font-weight: 700;
+            font-size: 26px; letter-spacing: 0.02em; line-height: 1; }
+.nav { display: flex; gap: 2.25rem; }
+.nav a { color: #FDFDFDB8; text-decoration: none; transition: color .3s var(--ease--out); }
+.nav a:hover { color: var(--m-white); }
+
+.mid { display: grid; align-content: center; }
+.eyebrow { color: var(--secondary); margin: 0 0 1.25rem; }
+h1.hero { max-width: 20ch; }
+.mid .lede { max-width: 46ch; margin: 2rem 0 0; }
+.cta { display: flex; gap: 12px; margin-top: 2.5rem; flex-wrap: wrap; }
+
+.base { display: flex; align-items: flex-end; justify-content: space-between;
+        gap: 2rem; padding-bottom: 2rem; }
+.meta { display: flex; gap: 3.5rem; flex-wrap: wrap; }
+.meta dt { color: #FDFDFD66; margin: 0 0 .4rem; }
+.meta dd { margin: 0; font-family: var(--font--body); font-size: 15px; }
+.scroll { display: flex; align-items: center; gap: .75rem; color: #FDFDFD66; }
+.scroll i { display: block; width: 1px; height: 34px; background: #FDFDFD33;
+            position: relative; overflow: hidden; }
+.scroll i::after { content: ''; position: absolute; inset: 0; background: var(--secondary);
+                   animation: trickle 2.4s var(--ease--inout) infinite; }
+@keyframes trickle { 0% { transform: translateY(-100%) } 60%,100% { transform: translateY(100%) } }
+
+.rise { opacity: 0; transform: translateY(18px);
+        transition: opacity .9s var(--ease--out), transform .9s var(--ease--out); }
+.ready .rise { opacity: 1; transform: none; }
+.ready .rise:nth-child(1) { transition-delay: .05s }
+.ready .rise:nth-child(2) { transition-delay: .13s }
+.ready .rise:nth-child(3) { transition-delay: .21s }
+.ready .rise:nth-child(4) { transition-delay: .29s }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { opacity: 1; transform: none; transition: none; }
+  .scroll i::after { animation: none; }
+}
+
+.mini-cursor-active, .mini-cursor-active * { cursor: none !important; }
+.mini-cursor.is-hover { width: 30px !important; height: 30px !important;
+  margin-left: -15px !important; margin-top: -15px !important; }
+
+.achievements {
+  position: absolute; z-index: 4; right: var(--container--padding);
+  top: 50%; transform: translateY(-50%);
+  display: grid; justify-items: end; text-align: right;
+  pointer-events: none;
+}
+.ach {
+  grid-area: 1 / 1; margin: 0; width: max-content;
+  opacity: 0; will-change: opacity, transform;
+}
+.ach b {
+  display: block;
+  font-family: var(--font--heading); font-weight: 700;
+  font-size: clamp(48px, 5.4vw, 92px); line-height: 0.86;
+  letter-spacing: -0.02em; text-transform: uppercase;
+  color: var(--ink, #FDFDFD);
+}
+.ach figcaption {
+  font-family: var(--font--button); font-size: 15px; letter-spacing: 0.18em;
+  text-transform: uppercase; line-height: 1.35; margin-top: 1rem;
+  color: var(--ink, #FDFDFD); opacity: .62;
+  max-width: 26ch; margin-left: auto;
+}
+.ach::before {
+  content: ''; display: block; margin: 0 0 1.1rem auto;
+  width: 58px; height: var(--border--size); background: var(--secondary);
+}
+
+@media (max-width: 767px) {
+  .achievements { right: auto; left: var(--container--padding);
+                  justify-items: start; text-align: left; }
+  .ach::before { margin-left: 0; margin-right: auto; }
+}
+
+.statements {
+  position: absolute; z-index: 4; left: var(--container--padding);
+  top: 50%; transform: translateY(-50%);
+  display: grid; justify-items: start; text-align: left;
+  pointer-events: none;
+}
+.stm {
+  grid-area: 1 / 1; margin: 0; width: max-content;
+  font-family: var(--font--heading); font-weight: 700;
+  font-size: clamp(26px, 2.7vw, 46px); line-height: 0.92;
+  letter-spacing: -0.02em; text-transform: uppercase;
+  color: var(--ink, #FDFDFD);
+  opacity: 0; will-change: opacity, transform;
+}
+
+@media (max-width: 1180px) { .statements { display: none } }
+
+.telemetry {
+  position: absolute; z-index: 4;
+  left: var(--container--padding); bottom: 2rem;
+  opacity: 0; pointer-events: none;
+  font-family: var(--font--button); font-size: 12px; letter-spacing: 0.16em;
+  text-transform: uppercase; line-height: 1.3;
+  color: var(--ink, #FDFDFD);
+}
+.tel-state {
+  margin: 0 0 1rem; color: var(--secondary);
+  display: flex; align-items: center; gap: .6rem;
+}
+.tel-state::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--secondary); animation: blip 1.6s var(--ease--inout) infinite;
+}
+@keyframes blip { 0%,100% { opacity: 1 } 50% { opacity: .2 } }
+
+.telemetry dl { margin: 0; display: grid; gap: .5rem; }
+.telemetry dl > div { display: grid; grid-template-columns: 3.4rem 1fr; gap: 1rem; }
+.telemetry dt { opacity: .45; }
+.telemetry dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { .tel-state::before { animation: none } }
+@media (max-width: 767px) { .telemetry { display: none } }
+
+.hud { position: fixed; right: 16px; bottom: 16px; z-index: 90;
+       background: #17181AF2; color: #FDFDFD;
+       border: 1px solid #FDFDFD1F; border-radius: 8px; padding: 9px 12px;
+       font-family: var(--font--button); font-size: 10px; letter-spacing: .08em; }
+
+@media (max-width: 991px) { .nav { display: none } .meta { gap: 2rem } }
+@media (max-width: 767px) {
+  .journey { --travel: 380vh; }
+  .base { flex-direction: column; align-items: flex-start; }
+  h1.hero { max-width: none; }
+}
+
+#whiteout { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; display: block; pointer-events: none;
+            image-rendering: pixelated; }
+
+/* ── Captions over the video acts ── */
+.caps { position: absolute; z-index: 4; left: var(--container--padding); bottom: 3rem;
+        display: grid; pointer-events: none; }
+.cap { grid-area: 1 / 1; align-self: end; width: min(30rem, calc(100vw - var(--container--padding) * 2));
+       margin: 0; padding: 1.5rem 1.75rem 1.6rem; border-radius: 18px;
+       background: #101112C7; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+       border: var(--border--size) solid #FDFDFD1F; color: var(--m-white);
+       opacity: 0; will-change: opacity, transform; }
+.cap .num { color: var(--secondary); margin: 0 0 .9rem; }
+.cap h3 { margin: 0 0 .8rem; }
+.cap p.txt { margin: 0; color: #FDFDFDD1; font-size: 15px; line-height: 1.5; }
+
+/* A fact only Vefive can confirm — shown in brackets until the real figure is in. */
+.tbc { color: var(--secondary) !important; }
+
+/* ── Site (after the journey) ── */
+.site { position: relative; z-index: 1; background: var(--m-white); color: var(--m-black);
+        --green: #0E3B2C; }
+.site .txt, .site .txt.lede { color: var(--content--soft); margin: 0; }
+.site .btn { border-color: var(--border--bold); color: var(--m-black); }
+.site .btn--primary { background: var(--m-black); color: var(--m-white); border-color: transparent; }
+.site .btn--primary:hover { background: var(--secondary); }
+.site .btn:not(.btn--primary):hover { background: var(--bg--sf-1); }
+.wrap { padding-inline: var(--container--padding); max-width: 1500px; margin-inline: auto; }
+.sec { padding-block: clamp(72px, 9vw, 140px); border-top: var(--border--size) solid var(--border--light); }
+.kicker { color: var(--secondary); margin: 0 0 1.5rem; }
+.sec-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 4rem; align-items: end;
+            margin-bottom: clamp(40px, 5vw, 72px); }
+.sec-head h2 { max-width: 20ch; }
+.sec-head .txt { max-width: 50ch; }
+.cells { display: grid; gap: var(--border--size); background: var(--border--light);
+         border: var(--border--size) solid var(--border--light); border-radius: 20px; overflow: hidden; }
+.cells > * { background: var(--m-white); padding: 2.25rem 2rem; min-width: 0; }
+.cells.c2 { grid-template-columns: repeat(2, 1fr); }
+.cells.c3 { grid-template-columns: repeat(3, 1fr); }
+.cells.c4 { grid-template-columns: repeat(4, 1fr); }
+.cell .num { color: var(--content--note); margin: 0 0 2.5rem; }
+.cell h3 { margin: 0 0 1rem; }
+.cell .more { display: inline-block; margin-top: 1.75rem; color: var(--m-black); text-decoration: none;
+              border-bottom: var(--border--size) solid var(--secondary); padding-bottom: 2px; }
+.cell .more:hover { color: var(--secondary); }
+
+/* 02 quick actions */
+.qa-sec { padding-block: clamp(56px, 7vw, 100px) 0; }
+.qa { border: var(--border--size) solid var(--border--main); border-radius: 24px; overflow: hidden;
+      box-shadow: 0 30px 80px -40px #10111259; background: var(--m-white); }
+.qa-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: var(--border--size) solid var(--border--main); }
+.qa-tabs button { font: inherit; font-family: var(--font--button); font-size: 13px; letter-spacing: .18em;
+                  text-transform: uppercase; padding: 1.4rem 1rem; border: 0; background: var(--bg--sf-1);
+                  color: var(--content--soft); cursor: none; border-right: var(--border--size) solid var(--border--light); }
+.qa-tabs button:last-child { border-right: 0; }
+.qa-tabs button[aria-selected="true"] { background: var(--m-white); color: var(--m-black);
+                                        box-shadow: inset 0 3px 0 var(--secondary); }
+.qa-panel { padding: 2rem; display: none; }
+.qa-panel.on { display: block; }
+.qa-row { display: flex; gap: .75rem; flex-wrap: wrap; align-items: stretch; }
+.field { flex: 1 1 180px; font: inherit; font-size: 16px; height: 48px; padding: 0 1.1rem;
+         border: var(--border--size) solid var(--border--main); border-radius: 999px;
+         background: var(--bg--sf-1); color: var(--m-black); min-width: 0; }
+.field:focus { outline: 0; border-color: var(--m-black); background: var(--m-white); }
+.qa-help { margin-top: 1rem !important; font-size: 14px; }
+.qa-note { margin-top: .5rem !important; font-size: 14px; color: var(--secondary) !important; min-height: 1.4em; }
+
+/* 04 about */
+.about { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.about-pic { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--bg--sf-1); }
+.about-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; display: block; }
+.badge247 { position: absolute; left: 1.25rem; bottom: 1.25rem; max-width: 17rem; background: var(--secondary);
+            color: var(--m-black); border-radius: 18px; padding: 1.25rem 1.4rem; }
+.badge247 b { display: block; font-family: var(--font--heading); font-size: 44px; line-height: .9; letter-spacing: -.02em; }
+.badge247 span { display: block; margin-top: .6rem; font-size: 14px; line-height: 1.4; }
+.about h2 { max-width: 18ch; margin-bottom: 2rem; }
+.about .txt + .txt { margin-top: 1.1rem; }
+.ticks { list-style: none; padding: 0; margin: 2.25rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 2rem; }
+.ticks li { display: flex; gap: .7rem; align-items: baseline; font-size: 15px; }
+.ticks li::before { content: ''; flex: 0 0 9px; height: 9px; border-radius: 50%; background: var(--secondary); transform: translateY(-1px); }
+
+/* dark + green bands */
+.band { border-top: 0; }
+.band.dark { background: var(--m-black); color: var(--m-white); }
+.band.green { background: var(--green); color: var(--m-white); }
+.site .band .txt, .site .band .txt.lede { color: #FDFDFDB8; }
+.band .cells { background: #FDFDFD1F; border-color: #FDFDFD1F; }
+.band .cells > * { background: transparent; }
+.band.dark .cells > * { background: var(--m-black); }
+.band.green .cells > * { background: var(--green); }
+.band .btn { border-color: #FDFDFD4D; color: var(--m-white); }
+.band .btn:not(.btn--primary):hover { background: #FDFDFD14; }
+.region h3 { margin: 0 0 1rem; }
+.region p { margin: 0; line-height: 1.6; }
+.fine { font-size: 13px; color: var(--content--note); margin-top: 1.25rem !important; }
+.big { font-family: var(--font--heading); font-weight: 700; font-size: clamp(32px, 3.4vw, 56px);
+       line-height: .95; letter-spacing: -.02em; display: block; margin-bottom: 1rem; }
+
+/* 07 steps */
+
+/* 09 why */
+.why { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.panel { border-radius: 24px; background: var(--m-black); color: var(--m-white); padding: 1.75rem; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.live { color: var(--secondary); display: inline-flex; align-items: center; gap: .5rem; }
+.live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--secondary);
+                animation: blip 1.6s var(--ease--inout) infinite; }
+.ship { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; padding: 1.1rem 0;
+        border-top: var(--border--size) solid #FDFDFD1F; font-size: 14px; }
+.ship b { font-family: var(--font--button); font-weight: 400; letter-spacing: .08em; }
+.ship span { color: #FDFDFD99; }
+.ship i { grid-column: 1 / -1; height: 3px; border-radius: 3px; background: #FDFDFD1F; position: relative; overflow: hidden; }
+.ship i::after { content: ''; position: absolute; inset: 0; width: var(--w); background: var(--secondary); }
+.panel small { display: block; margin-top: 1rem; color: #FDFDFD66; }
+
+/* 11 clients */
+.logos { border: var(--border--size) dashed var(--border--bold); border-radius: 18px; padding: 2rem;
+         text-align: center; margin-bottom: 1.5rem; }
+.quote p { font-size: 18px; line-height: 1.5; margin: 0 0 1.5rem; }
+.quote cite { font-style: normal; font-size: 14px; }
+
+/* 12 news */
+.news h3 { font-family: var(--font--body); font-weight: 600; text-transform: none; letter-spacing: -.01em;
+           font-size: 21px; line-height: 1.3; margin: 0; }
+.news .num { margin-bottom: 4rem; color: var(--secondary); }
+.sec-foot { margin-top: 2rem; }
+
+/* 13 calls to action */
+.ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.cta-card { border-radius: 24px; padding: clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column;
+            align-items: flex-start; gap: 1.25rem; min-height: 22rem; }
+.cta-card .btn { margin-top: auto; }
+.cta-card.orange { background: var(--secondary); color: var(--m-black); }
+.site .cta-card.orange .txt.lede { color: #101112D9; }
+.cta-card.orange .btn { background: var(--m-black); color: var(--m-white); border-color: transparent; }
+.cta-card.navy { background: var(--m-black); color: var(--m-white); }
+.site .cta-card.navy .txt.lede { color: #FDFDFDB8; }
+.cta-card.navy .btn { background: var(--m-white); color: var(--m-black); border-color: transparent; }
+
+/* 14 footer */
+footer.foot { background: var(--m-black); color: var(--m-white); padding-block: clamp(56px, 7vw, 100px) 2.5rem; }
+.foot a { color: #FDFDFDB8; text-decoration: none; }
+.foot a:hover { color: var(--secondary); }
+.foot-top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1.3fr; gap: 2.5rem; }
+.foot-word { font-family: var(--font--heading); font-weight: 700; font-size: 34px; letter-spacing: .02em; margin: 0 0 1.25rem; }
+.site .foot .txt { color: #FDFDFDB8; font-size: 15px; }
+.foot-contact { margin-top: 1.5rem !important; line-height: 1.8; }
+.foot h4 { margin: 0 0 1.25rem; color: #FDFDFD80; font-weight: 400; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; font-size: 15px; }
+.foot .nl { display: flex; gap: .5rem; margin-top: 1rem; }
+.foot .field { background: #FDFDFD14; border-color: #FDFDFD33; color: var(--m-white); flex: 1 1 120px; }
+.foot .field:focus { background: #FDFDFD1F; border-color: var(--m-white); }
+.foot .btn { background: var(--m-white); color: var(--m-black); border-color: transparent; padding: 0 20px; }
+.foot-legal { margin-top: clamp(48px, 6vw, 80px); padding-top: 1.75rem; border-top: var(--border--size) solid #FDFDFD1F;
+              display: flex; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; font-size: 13px; color: #FDFDFD80; }
+.foot-legal nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+@media (max-width: 1100px) {
+  .cells.c4 { grid-template-columns: repeat(2, 1fr); }
+  .foot-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 991px) {
+  .sec-head, .about, .why, .ctas { grid-template-columns: 1fr; }
+  .cells.c3 { grid-template-columns: 1fr 1fr; }
+  .about-pic { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 640px) {
+  .cells.c2, .cells.c3, .cells.c4, .ticks, .foot-top, .qa-tabs { grid-template-columns: 1fr; }
+  .qa-tabs button { border-right: 0; border-bottom: var(--border--size) solid var(--border--light); }
+  .caps { bottom: 1.5rem; }
+  .cap { padding: 1.2rem 1.25rem; }
+}
+/* ══ DESIGN PASS ══════════════════════════════════════════════════════ */
+.hud { display: none; }
+body.debug .hud { display: block; }
+
+/* Fixed bar: white over the film, solid once the page turns white. */
+.bar { position: fixed; inset: 0 0 auto 0; z-index: 60; display: flex; align-items: center;
+       justify-content: space-between; gap: 2rem; padding: 1.5rem var(--container--padding);
+       color: var(--m-white);
+       transition: background .4s var(--ease--out), color .4s var(--ease--out),
+                   padding .4s var(--ease--out), box-shadow .4s var(--ease--out); }
+.bar .wordmark { color: inherit; text-decoration: none; }
+.bar .nav { transition: opacity .4s var(--ease--out); }
+.bar .nav a { color: inherit; opacity: .7; position: relative; padding-block: .4rem; transition: opacity .3s; }
+.bar .nav a:hover { color: inherit; opacity: 1; }
+.bar .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--border--size);
+                     background: var(--secondary); transform: scaleX(0); transform-origin: left;
+                     transition: transform .35s var(--ease--out); }
+.bar .nav a:hover::after { transform: scaleX(1); }
+.bar .btn { height: 42px; padding: 0 22px; white-space: nowrap; }
+.bar.is-film .nav { opacity: 0; pointer-events: none; }
+.bar.is-light { color: var(--m-black); background: #FDFDFDE6; padding-block: .9rem;
+                -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+                box-shadow: 0 1px 0 var(--border--light); }
+.bar.is-light .btn--primary { background: var(--m-black); color: var(--m-white); }
+.bar.is-light .btn--primary:hover { background: var(--secondary); }
+.top.spacer { padding: 0; min-height: 6.5rem; }
+.site [id] { scroll-margin-top: 4.5rem; }
+
+.scrim { position: absolute; inset: 0 0 auto 0; height: 10rem; z-index: 3; pointer-events: none;
+         background: linear-gradient(#10111299, transparent); opacity: 0; transition: opacity .6s; }
+.stage.is-film .scrim { opacity: 1; }
+
+/* Chapter chip, bottom right of the film. */
+.chapters { position: absolute; z-index: 4; right: var(--container--padding); bottom: 3rem;
+            display: grid; gap: .7rem; justify-items: end; padding: .9rem 1.1rem; border-radius: 14px;
+            background: #101112B8; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+            border: var(--border--size) solid #FDFDFD1F; color: var(--m-white);
+            opacity: 0; pointer-events: none; font-size: 12px; }
+.ch-bars { display: flex; gap: 5px; }
+.ch-bars i { width: 38px; height: 2px; background: #FDFDFD38; position: relative; overflow: hidden; }
+.ch-bars i::after { content: ''; position: absolute; inset: 0; background: var(--secondary);
+                    transform-origin: left; transform: scaleX(var(--f, 0)); }
+.ch-load { color: #FDFDFD99; font-size: 11px; }
+.ch-load:empty { display: none; }
+@media (max-width: 767px) { .chapters { display: none; } }
+
+/* Title card on the white hold between film and site. */
+.outro { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center;
+         text-align: center; padding: 0 var(--container--padding); color: var(--m-black);
+         pointer-events: none; visibility: hidden; filter: url(#form); }
+.outro .label { color: var(--secondary); margin: 0 0 2rem; }
+.outro h2 { max-width: 15ch; }
+
+.cap { overflow: hidden; }
+.cap::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 2px;
+               background: var(--secondary); transform-origin: left; transform: scaleX(var(--t, 0)); }
+.cap { position: relative; }
+
+/* Buttons get a chevron that nudges on hover. */
+.btn::after { content: ''; width: .42em; height: .42em; margin-left: .95em; flex: none;
+              border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor;
+              transform: rotate(45deg); transition: transform .3s var(--ease--out); }
+.btn:hover::after { transform: translateX(4px) rotate(45deg); }
+.nl .btn::after, .qa .btn::after { display: none; }
+
+/* Scroll-in */
+.rv { opacity: 0; transform: translateY(28px);
+      transition: opacity .9s var(--ease--out), transform .9s var(--ease--out);
+      transition-delay: calc(var(--i, 0) * 80ms); }
+.rv.in { opacity: 1; transform: none; }
+
+.kicker::before { content: ''; display: inline-block; width: 28px; height: var(--border--size);
+                  background: currentColor; vertical-align: middle; margin-right: .9rem; }
+.site .heading .soft { color: #10111247; }
+.site .band .heading .soft { color: #FDFDFD59; }
+
+/* Marquee */
+.marquee { overflow: hidden; border-block: var(--border--size) solid var(--border--light); padding-block: 1.75rem; }
+.marquee-track { display: flex; width: max-content; animation: slide 46s linear infinite; }
+.marquee span { font-family: var(--font--heading); font-weight: 700; text-transform: uppercase;
+                font-size: clamp(40px, 6vw, 98px); line-height: 1; letter-spacing: -.02em; white-space: nowrap;
+                color: transparent; -webkit-text-stroke: 1.5px var(--m-black); }
+.marquee span:nth-child(odd) { color: var(--m-black); -webkit-text-stroke: 0; }
+.marquee span::after { content: ''; display: inline-block; width: .2em; height: .2em; border-radius: 50%;
+                       background: var(--secondary); margin: 0 .55em; vertical-align: middle; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Services */
+.cell-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2.5rem; }
+.cell-top .num { margin: 0; }
+.ico { width: 36px; height: 36px; fill: none; stroke: var(--secondary); stroke-width: 1.4;
+       stroke-linecap: round; stroke-linejoin: round; display: block; }
+#services .cell { transition: background .4s var(--ease--out), color .4s var(--ease--out); }
+#services .cell .txt, #services .cell .more, #services .cell .num { transition: color .4s var(--ease--out); }
+#services .cell:hover { background: var(--m-black); color: var(--m-white); }
+#services .cell:hover .txt { color: #FDFDFDB8; }
+#services .cell:hover .num { color: #FDFDFD66; }
+#services .cell:hover .more { color: var(--m-white); }
+
+/* Network with a live globe */
+#network { position: relative; overflow: hidden; }
+#netglobe { position: absolute; top: 50%; right: -7%; width: min(64vw, 1000px); aspect-ratio: 1;
+            transform: translateY(-50%); pointer-events: none; }
+#network .wrap { position: relative; }
+#network .sec-head { grid-template-columns: 1fr; max-width: 36rem; }
+#network .cells { grid-template-columns: 1fr 1fr; max-width: 42rem; }
+.band.dark#network .cells > * { background: #101112D9; }
+
+/* How it works */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; position: relative; }
+.steps::before, .steps::after { content: ''; position: absolute; left: 0; top: 28px; width: 100%; }
+.steps::before { height: var(--border--size); background: var(--border--main); }
+.steps::after { height: 2px; margin-top: -1px; background: var(--secondary); transform-origin: left;
+                transform: scaleX(0); transition: transform 2s var(--ease--out) .25s; }
+.steps.seen::after { transform: scaleX(1); }
+.step .n { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+           background: var(--m-white); border: var(--border--size) solid var(--m-black); color: var(--m-black);
+           font-family: var(--font--button); font-weight: 400; font-size: 15px; line-height: 1;
+           position: relative; z-index: 1; margin-bottom: 2rem; }
+.step h3 { margin: 0 0 1rem; }
+
+/* Industries */
+.ind { border-top: var(--border--size) solid var(--border--main); margin-bottom: 2.5rem; }
+.ind-row { display: grid; grid-template-columns: 4rem 1.1fr 1fr; gap: .75rem 2rem; align-items: center;
+           padding: 1.9rem 0; border-bottom: var(--border--size) solid var(--border--main); }
+.ind-row > * { transition: transform .45s var(--ease--out), color .3s var(--ease--out); }
+.ind-row .idx { color: var(--content--note); }
+.ind-row h3 { margin: 0; }
+.ind-row:hover > *, .ind-row.lit > * { transform: translateX(1.25rem); }
+.ind-row:hover .idx, .ind-row.lit .idx { color: var(--secondary); }
+
+/* Tracking panel + about photo come alive when seen */
+.ship i::after { width: var(--w); transform-origin: left; transform: scaleX(0);
+                 transition: transform 1.5s var(--ease--out) .3s; }
+.panel.seen .ship i::after { transform: scaleX(1); }
+.about-pic img { transform: scale(1.12); transition: transform 1.8s var(--ease--out); }
+.about-pic.seen img { transform: none; }
+.news .cell { transition: background .35s var(--ease--out); }
+.news .cell:hover { background: var(--bg--sf-1); }
+
+footer.foot { padding-bottom: 0; overflow: hidden; }
+.foot-legal { padding-bottom: 1.75rem; }
+.foot-giant { font-family: var(--font--heading); font-weight: 700; font-size: 23.5vw; line-height: .84;
+              letter-spacing: -.03em; text-align: center; white-space: nowrap; margin: 2rem 0 0;
+              color: #FDFDFD0F; user-select: none; }
+
+@media (max-width: 991px) {
+  #netglobe { right: -35%; width: 120vw; opacity: .4; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps::before, .steps::after { display: none; }
+}
+@media (max-width: 767px) {
+  .ind-row { grid-template-columns: 2.5rem 1fr; }
+  .ind-row .txt { grid-column: 2; }
+  .bar { padding-block: 1rem; }
+  .bar .btn { height: 38px; padding: 0 16px; font-size: 11px; letter-spacing: .14em; }
+}
+@media (max-width: 640px) { .steps, #network .cells { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .marquee-track { animation: none; }
+}
+/* ── Route: a truck drives the How-it-works line, turns, and runs to the bottom ── */
+.route, .route-truck, .route-plane { display: none; position: absolute; left: 0; top: 0; pointer-events: none; }
+.has-route .route, .has-route .route-truck, .has-route .route-plane { display: block; }
+.route { z-index: 2; overflow: visible; }
+.route path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.route-track { stroke: #9A9A9A; stroke-opacity: .45; stroke-width: 1.5; stroke-dasharray: 2 9; }
+.route-line { stroke: var(--secondary); stroke-width: 2.5; }
+.route-truck { z-index: 4; width: 50px; height: 22px; margin: -11px 0 0 -25px; will-change: transform;
+               filter: drop-shadow(0 4px 5px rgba(16,17,18,.28)); }
+.route-truck svg, .route-plane svg { display: block; width: 100%; height: 100%; }
+.route-plane { z-index: 4; width: 64px; height: 44px; margin: -22px 0 0 -32px; will-change: transform; opacity: 0;
+               filter: drop-shadow(0 6px 7px rgba(16,17,18,.3)); }
+.route-plane svg { position: absolute; left: 50%; top: 50%; opacity: 0; transform: translate(-50%, -50%) scale(.4);
+                   transition: opacity .3s var(--ease--out), transform .45s cubic-bezier(.34,1.56,.64,1); }
+.route-plane .v-plane { width: 46px; height: 42px; }
+.route-plane .v-ship  { width: 62px; height: 24px; }
+.route-plane .v-truck { width: 50px; height: 22px; }
+.route-plane.is-plane .v-plane, .route-plane.is-ship .v-ship, .route-plane.is-truck .v-truck { opacity: 1; transform: translate(-50%, -50%); }
+.has-route .steps::before, .has-route .steps::after { display: none; }
+.has-route .step .n { z-index: 3; }
+</style>
+
+</head>
+
+<body class="on-dark">
+
+<div class="hud" id="hud">act — · p —</div>
+
+<header class="bar" id="bar">
+  <a class="wordmark" href="#">VEFIVE</a>
+  <nav class="nav label">
+    <a href="#services">Services</a><a href="#network">Network</a>
+    <a href="#industries">Industries</a><a href="#about">About</a>
+  </nav>
+  <a class="btn btn--primary" href="#contact">Request a quote</a>
+</header>
+
+<div class="journey" id="journey">
+  <div class="stage" id="stage">
+
+    <canvas id="globe"></canvas>
+    <canvas id="descent"></canvas>
+    <canvas id="vidcanvas"></canvas>
+    <div class="scrim"></div>
+    <canvas id="whiteout"></canvas>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="form" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="4" result="n"/>
+        <feColorMatrix in="n" id="form-cm" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -3" result="a"/>
+        <feComponentTransfer in="a" result="m"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+        <feComposite in="SourceGraphic" in2="m" operator="in"/>
+      </filter>
+    </svg>
+    <div class="outro" id="outro" aria-hidden="true">
+      <p class="label">Road · Air · Ocean · Warehousing · Customs · Project Cargo</p>
+      <h2 class="heading h1">Moving the world, one mile at a time.</h2>
+    </div>
+    <div class="chapters" id="chapters" aria-hidden="true">
+      <span class="label ch-load" id="ch-load"></span>
+      <span class="label" id="ch-name">01 / 04 — Approach</span>
+      <div class="ch-bars"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="layer top spacer" aria-hidden="true"></div>
+
+    <div class="layer mid">
+      <p class="label eyebrow rise">Road · Air · Ocean · Warehousing</p>
+      <h1 class="heading h1 hero rise" data-scatter>Moving the world,<br>one mile at a time</h1>
+      <p class="txt lede rise">
+        From a single pallet to a full fleet, Vefive moves freight across the UK, Europe and
+        beyond — on time, tracked every mile, and handled by people who know your business by name.
+      </p>
+      <div class="cta rise">
+        <a class="btn btn--primary" href="#contact">Request a quote</a>
+        <a class="btn" href="#services">Explore our services</a>
+      </div>
+    </div>
+
+    <div class="achievements" id="achievements" aria-hidden="true">
+      <figure class="ach" data-in="0.08" data-out="0.29">
+        <b><span class="tbc">[25]</span>+</b><figcaption>Years keeping freight moving</figcaption>
+      </figure>
+      <figure class="ach" data-in="0.30" data-out="0.51">
+        <b><span class="tbc">[40]</span>+</b><figcaption>Countries served every week</figcaption>
+      </figure>
+      <figure class="ach" data-in="0.52" data-out="0.72">
+        <b><span class="tbc">[1,200]</span>+</b><figcaption>Trucks and trailers in our fleet</figcaption>
+      </figure>
+      <figure class="ach" data-in="0.73" data-out="0.93">
+        <b><span class="tbc">[98]</span>%</b><figcaption>Of deliveries on time, measured monthly</figcaption>
+      </figure>
+    </div>
+
+    <div class="statements" id="statements" aria-hidden="true">
+      <p class="stm" data-in="0.08" data-out="0.29">Deliver what we say,<br>when we say it</p>
+      <p class="stm" data-in="0.30" data-out="0.51">Local roots.<br>Global reach.</p>
+      <p class="stm" data-in="0.52" data-out="0.72">Modern,<br>owned fleet</p>
+      <p class="stm" data-in="0.73" data-out="0.93">Tracked<br>every mile</p>
+    </div>
+
+    <div class="telemetry" id="telemetry" aria-hidden="true">
+      <p class="tel-state">Descending</p>
+      <dl>
+        <div><dt>Alt</dt><dd id="tel-alt">—</dd></div>
+        <div><dt>Lat</dt><dd>52.2405&deg; N</dd></div>
+        <div><dt>Lon</dt><dd>0.9027&deg; W</dd></div>
+        <div><dt>Dest</dt><dd>United Kingdom</dd></div>
+      </dl>
+    </div>
+
+    <div class="caps" id="caps">
+      <article class="cap" data-act="clip2" data-in="0.05" data-out="0.52">
+        <p class="label num">02 · Air Freight</p>
+        <h3 class="heading h4">When time is the priority</h3>
+        <p class="txt">Express, consolidated and charter options to every major airport, with collection, customs and final-mile delivery handled for you.</p>
+      </article>
+      <article class="cap" data-act="clip2" data-in="0.60" data-out="0.97">
+        <p class="label num">03 · Ocean Freight</p>
+        <h3 class="heading h4">The world's main trade lanes</h3>
+        <p class="txt">Full (FCL) and shared (LCL) container shipping, with carrier options that balance cost and transit time.</p>
+      </article>
+      <article class="cap" data-act="clip3" data-in="0.04" data-out="0.34">
+        <p class="label num">05 · Customs Brokerage</p>
+        <h3 class="heading h4">Clear borders without delay</h3>
+        <p class="txt">Import and export declarations, duty and VAT handling and compliance advice from our in-house customs team.</p>
+      </article>
+      <article class="cap" data-act="clip3" data-in="0.38" data-out="0.66">
+        <p class="label num">06 · Project &amp; Heavy Cargo</p>
+        <h3 class="heading h4">Planned end to end</h3>
+        <p class="txt">Oversized, heavy and high-value moves: route surveys, permits, escorts and specialist equipment, managed by one project lead.</p>
+      </article>
+      <article class="cap" data-act="clip3" data-in="0.70" data-out="0.98">
+        <p class="label num">04 · Warehousing &amp; Fulfilment</p>
+        <h3 class="heading h4">Know what you have, and where</h3>
+        <p class="txt">Secure storage, pick and pack, cross-docking and returns, with live stock visibility.</p>
+      </article>
+      <article class="cap" data-act="clip4" data-in="0.04" data-out="0.52">
+        <p class="label num">01 · Road Freight</p>
+        <h3 class="heading h4">Across the UK and Europe</h3>
+        <p class="txt">Full loads, part loads and pallet distribution. Scheduled groupage, dedicated vehicles and time-critical services — all GPS-tracked, all with proof of delivery.</p>
+      </article>
+    </div>
+
+    <div class="layer base">
+      <dl class="meta label">
+        <div><dt>Road</dt><dd>UK &amp; Europe</dd></div>
+        <div><dt>Air</dt><dd>Every major airport</dd></div>
+        <div><dt>Ocean</dt><dd>FCL &amp; LCL</dd></div>
+      </dl>
+      <div class="scroll label"><span>Scroll to explore</span><i></i></div>
+    </div>
+
+  </div>
+</div>
+
+<main class="site" id="site">
+
+  <!-- 02 Quick actions -->
+  <section class="qa-sec wrap" id="track">
+    <div class="qa">
+      <div class="qa-tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="t-track">Track a shipment</button>
+        <button role="tab" aria-selected="false" data-tab="t-quote">Instant quote</button>
+        <button role="tab" aria-selected="false" data-tab="t-depot">Find a depot</button>
+      </div>
+      <form class="qa-panel on" id="t-track" data-demo>
+        <div class="qa-row">
+          <input class="field" name="ref" aria-label="Tracking or reference number" placeholder="e.g. VF-2026-884213" required>
+          <button class="btn btn--primary" type="submit">Track now</button>
+        </div>
+        <p class="txt qa-help">Live status, location and ETA — no login needed.</p><p class="txt qa-note"></p>
+      </form>
+      <form class="qa-panel" id="t-quote" data-demo>
+        <div class="qa-row">
+          <input class="field" name="from" aria-label="Collect from" placeholder="Collect from" required>
+          <input class="field" name="to" aria-label="Deliver to" placeholder="Deliver to" required>
+          <select class="field" name="service" aria-label="Service"><option>Road</option><option>Air</option><option>Ocean</option></select>
+          <button class="btn btn--primary" type="submit">Get my price</button>
+        </div>
+        <p class="txt qa-help">Indicative price now, confirmed quote within <span class="tbc">[2 working hours]</span>.</p><p class="txt qa-note"></p>
+      </form>
+      <form class="qa-panel" id="t-depot" data-demo>
+        <div class="qa-row">
+          <input class="field" name="q" aria-label="City, postcode or country" placeholder="City, postcode or country" required>
+          <button class="btn btn--primary" type="submit">Search</button>
+        </div>
+        <p class="txt qa-help">Find your nearest Vefive hub, opening hours and contact details.</p><p class="txt qa-note"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 04 About -->
+  <section class="sec wrap" id="about" style="border-top:0">
+    <div class="about">
+      <div class="about-pic">
+        <img src="video/frames4/0120.jpg" alt="A truck carrying a container away from the quayside" loading="lazy">
+        <div class="badge247"><b>24/7</b><span>Our control tower monitors every load, every hour of the day.</span></div>
+      </div>
+      <div>
+        <p class="label kicker">Who we are</p>
+        <h2 class="heading h3">A logistics partner built on accountability, <span class="soft">not just assets.</span></h2>
+        <p class="txt">Vefive was founded on a simple promise: deliver what we say, when we say it. <span class="tbc">[Since 20XX]</span>, that promise has grown into an integrated network of road, air and ocean freight, warehousing and customs — all managed under one roof, by one team that answers for the result.</p>
+        <p class="txt">We don't hand your cargo from one subcontractor to the next and hope for the best. We plan it, move it, monitor it and report on it, so you always know where your goods are and who is responsible for them. It's why the businesses that work with us tend to stay with us.</p>
+        <ul class="ticks">
+          <li>Modern, owned fleet</li><li>Door-to-door delivery</li>
+          <li>In-house customs team</li><li>Dedicated account managers</li>
+          <li>Temperature-controlled options</li><li>Goods-in-transit insurance as standard</li>
+        </ul>
+        <a class="btn" href="#about">Read our story</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Road Freight</span><span>Air Freight</span><span>Ocean Freight</span><span>Warehousing</span><span>Customs</span><span>Project Cargo</span><span>Road Freight</span><span>Air Freight</span><span>Ocean Freight</span><span>Warehousing</span><span>Customs</span><span>Project Cargo</span></div></div>
+
+  <!-- 05 Services -->
+  <section class="sec wrap" id="services" style="border-top:0">
+    <div class="sec-head">
+      <div><p class="label kicker">What we do</p><h2 class="heading h3">Every leg of the journey. <span class="soft">One accountable partner.</span></h2></div>
+      <p class="txt lede">Whether it's a same-week pallet to Birmingham or a container from Shanghai, we design the route, manage the paperwork and keep you updated until it's signed for.</p>
+    </div>
+    <div class="cells c3">
+      <article class="cell"><div class="cell-top"><p class="label num">01</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7zM6.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM16.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg></div><h3 class="heading h4">Road Freight</h3>
+        <p class="txt">Full loads, part loads and pallet distribution across the UK and Europe. Scheduled groupage, dedicated vehicles and time-critical services — all GPS-tracked, all with proof of delivery.</p><a class="label more" href="#contact">Learn more</a></article>
+      <article class="cell"><div class="cell-top"><p class="label num">02</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l6.5 2.5L12 20l2.6-5.6zM9.5 13 21 3"/></svg></div><h3 class="heading h4">Air Freight</h3>
+        <p class="txt">When time is the priority. Express, consolidated and charter options to every major airport, with collection, customs and final-mile delivery handled for you.</p><a class="label more" href="#contact">Learn more</a></article>
+      <article class="cell"><div class="cell-top"><p class="label num">03</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18l-2.2 5H5.2zM6 14V9h9l3 5M10 9V5h3v4M2 22c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1"/></svg></div><h3 class="heading h4">Ocean Freight</h3>
+        <p class="txt">Full (FCL) and shared (LCL) container shipping on the world's main trade lanes, with carrier options that balance cost and transit time.</p><a class="label more" href="#contact">Learn more</a></article>
+      <article class="cell"><div class="cell-top"><p class="label num">04</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10"/></svg></div><h3 class="heading h4">Warehousing &amp; Fulfilment</h3>
+        <p class="txt">Secure storage, pick and pack, cross-docking and returns, with live stock visibility so you always know what you have and where it is.</p><a class="label more" href="#contact">Learn more</a></article>
+      <article class="cell"><div class="cell-top"><p class="label num">05</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 14l2.5 2.5L16 12"/></svg></div><h3 class="heading h4">Customs Brokerage</h3>
+        <p class="txt">Import and export declarations, duty and VAT handling and compliance advice from our in-house customs team — so your goods clear borders without delay.</p><a class="label more" href="#contact">Learn more</a></article>
+      <article class="cell"><div class="cell-top"><p class="label num">06</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h9l7 4H4M13 8v4M10 12h6v6h-6zM2 21h6"/></svg></div><h3 class="heading h4">Project &amp; Heavy Cargo</h3>
+        <p class="txt">Oversized, heavy and high-value moves planned end to end: route surveys, permits, escorts and specialist equipment, managed by one project lead.</p><a class="label more" href="#contact">Learn more</a></article>
+    </div>
+  </section>
+
+  <!-- 06 Global network -->
+  <section class="sec band dark" id="network">
+    <canvas id="netglobe" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="label kicker">Global network</p><h2 class="heading h2">Local roots. <span class="soft">Global reach.</span></h2></div>
+        <p class="txt lede">Our own hubs and a vetted network of long-standing partners connect the UK to <span class="tbc">[40]</span>+ countries. Wherever your cargo is going, there's a Vefive team accountable for it at both ends.</p>
+      </div>
+      <div class="cells c4">
+        <div class="region"><h3 class="heading h4">Europe</h3><p class="label tbc">[London · Rotterdam · Hamburg · Warsaw]</p></div>
+        <div class="region"><h3 class="heading h4">Middle East</h3><p class="label tbc">[Dubai · Riyadh · Doha]</p></div>
+        <div class="region"><h3 class="heading h4">Asia</h3><p class="label tbc">[Mumbai · Singapore · Shanghai]</p></div>
+        <div class="region"><h3 class="heading h4">Americas</h3><p class="label tbc">[New York · Chicago · São Paulo]</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 How it works -->
+  <section class="sec wrap" id="how" style="border-top:0">
+    <div class="sec-head">
+      <div><p class="label kicker">How it works</p><h2 class="heading h3">Shipping, made simple.</h2></div>
+    </div>
+    <div class="steps">
+      <article class="step"><span class="n">1</span><h3 class="heading h4">Tell us what you're moving</h3>
+        <p class="txt">Share the what, where and when. A specialist confirms your price within <span class="tbc">[2 working hours]</span> — no hidden extras.</p></article>
+      <article class="step"><span class="n">2</span><h3 class="heading h4">We collect</h3>
+        <p class="txt">A Vefive driver arrives in your agreed time slot, checks the load and confirms collection to you instantly.</p></article>
+      <article class="step"><span class="n">3</span><h3 class="heading h4">Track every mile</h3>
+        <p class="txt">Follow your shipment live online, with automatic alerts at every milestone and a real person on hand if plans change.</p></article>
+      <article class="step"><span class="n">4</span><h3 class="heading h4">Delivered and documented</h3>
+        <p class="txt">Signed proof of delivery arrives in your inbox the moment your goods are handed over.</p></article>
+    </div>
+  </section>
+
+  <!-- 08 Industries -->
+  <section class="sec wrap" id="industries">
+    <div class="sec-head">
+      <div><p class="label kicker">Industries</p><h2 class="heading h3">Specialist knowledge for the sectors we serve.</h2></div>
+    </div>
+    <div class="ind">
+      <div class="ind-row"><span class="label idx">01</span><h3 class="heading h3">Retail &amp; E-commerce</h3><p class="txt">Store replenishment, fulfilment and returns that keep shelves full and customers happy — especially at peak.</p></div>
+      <div class="ind-row"><span class="label idx">02</span><h3 class="heading h3">Automotive</h3><p class="txt">Just-in-time parts delivery to production lines, where a late load means a stopped line.</p></div>
+      <div class="ind-row"><span class="label idx">03</span><h3 class="heading h3">Pharmaceutical &amp; Healthcare</h3><p class="txt">Temperature-controlled, <span class="tbc">[GDP-compliant]</span> transport with full temperature records for every journey.</p></div>
+      <div class="ind-row"><span class="label idx">04</span><h3 class="heading h3">Food &amp; Beverage</h3><p class="txt">Chilled, frozen and ambient distribution with strict hygiene and traceability standards.</p></div>
+      <div class="ind-row"><span class="label idx">05</span><h3 class="heading h3">Construction &amp; Engineering</h3><p class="txt">Heavy, oversized and site-critical materials, delivered to the right gate at the right time.</p></div>
+    </div>
+    <a class="btn btn--primary" href="#industries">See all industries</a>
+  </section>
+
+  <!-- 09 Why Vefive -->
+  <section class="sec wrap" id="why">
+    <div class="sec-head">
+      <div><p class="label kicker">Why Vefive</p><h2 class="heading h3">Technology you can see. <span class="soft">People you can call.</span></h2></div>
+    </div>
+    <div class="why">
+      <div class="cells c2">
+        <article class="cell"><h3 class="heading h4">Real-time visibility</h3><p class="txt">Live GPS tracking and accurate ETAs on every shipment, available 24/7 from any device.</p></article>
+        <article class="cell"><h3 class="heading h4">One dedicated contact</h3><p class="txt">No call centres or ticket queues — a named account manager who knows your business and picks up the phone.</p></article>
+        <article class="cell"><h3 class="heading h4">Transparent pricing</h3><p class="txt">Clear, all-in quotes. What we quote is what you pay, with no surprise surcharges.</p></article>
+        <article class="cell"><h3 class="heading h4">Certified &amp; insured</h3><p class="txt"><span class="tbc">[ISO 9001, ISO 14001 and AEO certified]</span>, with goods-in-transit insurance on every load.</p></article>
+      </div>
+      <aside class="panel" aria-label="Example tracking panel">
+        <div class="panel-head"><span class="label">Your shipments</span><span class="label live">Live</span></div>
+        <div class="ship"><b>VF-2026-884213</b><span>In transit</span><i style="--w:62%"></i></div>
+        <div class="ship"><b>VF-2026-884198</b><span>Out for delivery</span><i style="--w:88%"></i></div>
+        <div class="ship"><b>VF-2026-884240</b><span>Collected</span><i style="--w:18%"></i></div>
+        <small class="label">Example view — sample references</small>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 10 Sustainability -->
+  <section class="sec band green" id="sustainability">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="label kicker">Sustainability</p><h2 class="heading h2">Cleaner freight, <span class="soft">without compromise.</span></h2></div>
+        <p class="txt lede">Moving goods responsibly is part of moving them well. We're investing in <span class="tbc">[electric and HVO-fuelled vehicles]</span>, smarter route planning that cuts empty miles, and energy-efficient depots — and we'll report the carbon footprint of your shipments so you can track progress against your own targets.</p>
+      </div>
+      <div class="cells c4">
+        <div><span class="big tbc">[-XX%]</span><p class="txt">CO<sub>2</sub> per kilometre since <span class="tbc">[20XX]</span></p></div>
+        <div><span class="big tbc">[XX]</span><p class="txt">Electric and alternative-fuel vehicles</p></div>
+        <div><span class="big tbc">[XX%]</span><p class="txt">Renewable energy across our depots</p></div>
+        <div><span class="big tbc">[Net zero by 20XX]</span><p class="txt">Our published target</p></div>
+      </div>
+      <p class="sec-foot"><a class="btn" href="#sustainability">Read our sustainability plan</a></p>
+    </div>
+  </section>
+
+  <!-- 11 Clients & testimonials -->
+  <section class="sec wrap" id="clients" style="border-top:0">
+    <div class="sec-head">
+      <div><p class="label kicker">Trusted by</p><h2 class="heading h3">Businesses that can't afford delays choose Vefive.</h2></div>
+    </div>
+    <div class="logos"><p class="label tbc">[Logos of clients who have given written permission to be named]</p></div>
+    <div class="cells c3">
+      <blockquote class="cell quote" style="margin:0"><p class="tbc">“[Client's own words, one or two sentences, ideally with a result or number].”</p><cite class="label tbc">[Name] — [Job title], [Company or sector]</cite></blockquote>
+      <blockquote class="cell quote" style="margin:0"><p class="tbc">“[Client's own words, one or two sentences, ideally with a result or number].”</p><cite class="label tbc">[Name] — [Job title], [Company or sector]</cite></blockquote>
+      <blockquote class="cell quote" style="margin:0"><p class="tbc">“[Client's own words, one or two sentences, ideally with a result or number].”</p><cite class="label tbc">[Name] — [Job title], [Company or sector]</cite></blockquote>
+    </div>
+  </section>
+
+  <!-- 12 News & insights -->
+  <section class="sec wrap" id="news">
+    <div class="sec-head">
+      <div><p class="label kicker">News &amp; insights</p><h2 class="heading h3">Latest from Vefive</h2></div>
+    </div>
+    <div class="cells c3 news">
+      <article class="cell"><p class="label num">Insights</p><h3>Peak season planning: how to secure capacity before Q4</h3></article>
+      <article class="cell"><p class="label num">Guides</p><h3>Exporting to the EU after Brexit: a practical customs checklist</h3></article>
+      <article class="cell"><p class="label num">Company</p><h3 class="tbc">[Real company news — a new hub, vehicles, a major contract or accreditation]</h3></article>
+    </div>
+    <p class="sec-foot"><a class="btn" href="#news">View all articles</a></p>
+  </section>
+
+  <!-- 13 Calls to action -->
+  <section class="sec wrap" id="contact">
+    <div class="ctas">
+      <div class="cta-card orange">
+        <h2 class="heading h3">Ready to move your cargo?</h2>
+        <p class="txt lede">Tell us what you need and a freight specialist will come back with a clear, all-in quote within <span style="text-decoration:underline">[2 working hours]</span>.</p>
+        <a class="btn" href="#track" data-open="t-quote">Get a free quote</a>
+      </div>
+      <div class="cta-card navy">
+        <h2 class="heading h3">Build your career with Vefive.</h2>
+        <p class="txt lede">We're hiring drivers, planners, warehouse teams and office roles across our network. Good people, modern equipment, real progression.</p>
+        <a class="btn" href="#contact">See open roles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 Footer -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <div>
+          <p class="foot-word">VEFIVE</p>
+          <p class="txt">Road, air and ocean freight with real-time visibility — and a partner you can count on.</p>
+          <p class="txt foot-contact tbc">[+44 (0)XX XXXX XXXX]<br>[hello@vefive.co.uk]<br>[Registered office address]</p>
+        </div>
+        <div><h4 class="label">Services</h4><ul>
+          <li><a href="#services">Road Freight</a></li><li><a href="#services">Air Freight</a></li><li><a href="#services">Ocean Freight</a></li>
+          <li><a href="#services">Warehousing</a></li><li><a href="#services">Customs Brokerage</a></li><li><a href="#services">Project Cargo</a></li></ul></div>
+        <div><h4 class="label">Company</h4><ul>
+          <li><a href="#about">About us</a></li><li><a href="#network">Our network</a></li><li><a href="#sustainability">Sustainability</a></li>
+          <li><a href="#contact">Careers</a></li><li><a href="#news">News</a></li></ul></div>
+        <div><h4 class="label">Support</h4><ul>
+          <li><a href="#track">Track a shipment</a></li><li><a href="#track" data-open="t-quote">Get a quote</a></li><li><a href="#how">FAQs</a></li>
+          <li><a href="#contact">Terms &amp; conditions</a></li><li><a href="#contact">Contact us</a></li></ul></div>
+        <div><h4 class="label">Stay ahead of the market</h4>
+          <p class="txt">Freight rates, capacity and customs updates — once a month, no spam.</p>
+          <form class="nl" data-demo><input class="field" type="email" name="email" aria-label="Email address" placeholder="Email address" required><button class="btn" type="submit">Subscribe</button></form>
+          <p class="txt qa-note"></p></div>
+      </div>
+      <div class="foot-legal">
+        <span>© 2026 <span class="tbc">[Vefive Logistics Ltd]</span>. Registered in England and Wales, company no. <span class="tbc">[XXXXXXXX]</span>. VAT no. <span class="tbc">[XXXXXXXXX]</span>.</span>
+        <nav><a href="#contact">Privacy policy</a><a href="#contact">Cookie policy</a><a href="#contact">Modern Slavery Statement</a><a href="#contact">Terms of carriage</a></nav>
+      </div>
+    </div>
+    <p class="foot-giant" aria-hidden="true">VEFIVE</p>
+  </footer>
+  <svg class="route" aria-hidden="true">
+    <path class="route-track" data-k="main"/><path class="route-track" data-k="pl"/><path class="route-track" data-k="pr"/>
+    <path class="route-line" data-k="main"/><path class="route-line" data-k="pl"/><path class="route-line" data-k="pr"/>
+  </svg>
+  <div class="route-truck" aria-hidden="true">
+    <svg viewBox="0 0 50 22">
+      <rect x="1" y="2" width="33" height="18" rx="2" fill="#FF5A1F"/>
+      <path d="M7 4v14M12 4v14M17 4v14M22 4v14M27 4v14" stroke="#101112" stroke-opacity=".22" stroke-width="1"/>
+      <rect x="1" y="2" width="33" height="18" rx="2" fill="none" stroke="#101112" stroke-opacity=".35"/>
+      <rect x="34" y="9" width="2.5" height="4" fill="#101112"/>
+      <rect x="36.5" y="3.5" width="12.5" height="15" rx="3.2" fill="#FDFDFD" stroke="#101112" stroke-width="1.2"/>
+      <rect x="44" y="5.2" width="3.2" height="11.6" rx="1.2" fill="#101112"/>
+      <rect x="41" y="1.4" width="2.4" height="2.2" rx=".6" fill="#101112"/>
+      <rect x="41" y="18.4" width="2.4" height="2.2" rx=".6" fill="#101112"/>
+    </svg>
+  </div>
+  <div class="route-plane is-plane" data-k="pl" aria-hidden="true">
+    <svg class="v-plane" viewBox="0 0 46 42">
+      <path d="M3 18.6 H35 C41 18.6 45 19.4 45 21 C45 22.6 41 23.4 35 23.4 H3 C1.6 23.4 1 22.6 1 21 C1 19.4 1.6 18.6 3 18.6 Z" fill="#FDFDFD" stroke="#101112" stroke-width="1.1"/>
+      <path d="M27 19 L15 2 H10.5 L16.5 19 Z M27 23 L15 40 H10.5 L16.5 23 Z" fill="#FF5A1F" stroke="#101112" stroke-width=".9" stroke-linejoin="round"/>
+      <path d="M8 19 L3 11.5 H.8 L3 19 Z M8 23 L3 30.5 H.8 L3 23 Z" fill="#FF5A1F" stroke="#101112" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="M38.5 19.6 C40.5 19.8 42 20.3 42 21 C42 21.7 40.5 22.2 38.5 22.4 Z" fill="#101112"/>
+    </svg>
+    <svg class="v-ship" viewBox="0 0 62 24">
+      <path d="M4 3.5 H45 C53 3.5 59.5 8.5 61 12 C59.5 15.5 53 20.5 45 20.5 H4 C2.3 20.5 1 19.2 1 17.5 V6.5 C1 4.8 2.3 3.5 4 3.5 Z" fill="#FDFDFD" stroke="#101112" stroke-width="1.1"/>
+      <rect x="4" y="6.5" width="7" height="11" rx="1" fill="#101112"/>
+      <rect x="13" y="6" width="7" height="5.5" fill="#FF5A1F"/><rect x="13" y="12.5" width="7" height="5.5" fill="#101112"/>
+      <rect x="21" y="6" width="7" height="5.5" fill="#9AA4AE"/><rect x="21" y="12.5" width="7" height="5.5" fill="#FF5A1F"/>
+      <rect x="29" y="6" width="7" height="5.5" fill="#101112"/><rect x="29" y="12.5" width="7" height="5.5" fill="#9AA4AE"/>
+      <rect x="37" y="6" width="7" height="5.5" fill="#FF5A1F"/><rect x="37" y="12.5" width="7" height="5.5" fill="#101112"/>
+      <path d="M48 9.5 L52 12 L48 14.5 Z" fill="#101112" fill-opacity=".5"/>
+    </svg>
+    <svg class="v-truck" viewBox="0 0 50 22">
+      <rect x="1" y="2" width="33" height="18" rx="2" fill="#FF5A1F"/>
+      <path d="M7 4v14M12 4v14M17 4v14M22 4v14M27 4v14" stroke="#101112" stroke-opacity=".22" stroke-width="1"/>
+      <rect x="1" y="2" width="33" height="18" rx="2" fill="none" stroke="#101112" stroke-opacity=".35"/>
+      <rect x="34" y="9" width="2.5" height="4" fill="#101112"/>
+      <rect x="36.5" y="3.5" width="12.5" height="15" rx="3.2" fill="#FDFDFD" stroke="#101112" stroke-width="1.2"/>
+      <rect x="44" y="5.2" width="3.2" height="11.6" rx="1.2" fill="#101112"/>
+      <rect x="41" y="1.4" width="2.4" height="2.2" rx=".6" fill="#101112"/>
+      <rect x="41" y="18.4" width="2.4" height="2.2" rx=".6" fill="#101112"/>
+    </svg>
+  </div>
+  <div class="route-plane is-plane" data-k="pr" aria-hidden="true">
+    <svg class="v-plane" viewBox="0 0 46 42">
+      <path d="M3 18.6 H35 C41 18.6 45 19.4 45 21 C45 22.6 41 23.4 35 23.4 H3 C1.6 23.4 1 22.6 1 21 C1 19.4 1.6 18.6 3 18.6 Z" fill="#FDFDFD" stroke="#101112" stroke-width="1.1"/>
+      <path d="M27 19 L15 2 H10.5 L16.5 19 Z M27 23 L15 40 H10.5 L16.5 23 Z" fill="#FF5A1F" stroke="#101112" stroke-width=".9" stroke-linejoin="round"/>
+      <path d="M8 19 L3 11.5 H.8 L3 19 Z M8 23 L3 30.5 H.8 L3 23 Z" fill="#FF5A1F" stroke="#101112" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="M38.5 19.6 C40.5 19.8 42 20.3 42 21 C42 21.7 40.5 22.2 38.5 22.4 Z" fill="#101112"/>
+    </svg>
+    <svg class="v-ship" viewBox="0 0 62 24">
+      <path d="M4 3.5 H45 C53 3.5 59.5 8.5 61 12 C59.5 15.5 53 20.5 45 20.5 H4 C2.3 20.5 1 19.2 1 17.5 V6.5 C1 4.8 2.3 3.5 4 3.5 Z" fill="#FDFDFD" stroke="#101112" stroke-width="1.1"/>
+      <rect x="4" y="6.5" width="7" height="11" rx="1" fill="#101112"/>
+      <rect x="13" y="6" width="7" height="5.5" fill="#FF5A1F"/><rect x="13" y="12.5" width="7" height="5.5" fill="#101112"/>
+      <rect x="21" y="6" width="7" height="5.5" fill="#9AA4AE"/><rect x="21" y="12.5" width="7" height="5.5" fill="#FF5A1F"/>
+      <rect x="29" y="6" width="7" height="5.5" fill="#101112"/><rect x="29" y="12.5" width="7" height="5.5" fill="#9AA4AE"/>
+      <rect x="37" y="6" width="7" height="5.5" fill="#FF5A1F"/><rect x="37" y="12.5" width="7" height="5.5" fill="#101112"/>
+      <path d="M48 9.5 L52 12 L48 14.5 Z" fill="#101112" fill-opacity=".5"/>
+    </svg>
+    <svg class="v-truck" viewBox="0 0 50 22">
+      <rect x="1" y="2" width="33" height="18" rx="2" fill="#FF5A1F"/>
+      <path d="M7 4v14M12 4v14M17 4v14M22 4v14M27 4v14" stroke="#101112" stroke-opacity=".22" stroke-width="1"/>
+      <rect x="1" y="2" width="33" height="18" rx="2" fill="none" stroke="#101112" stroke-opacity=".35"/>
+      <rect x="34" y="9" width="2.5" height="4" fill="#101112"/>
+      <rect x="36.5" y="3.5" width="12.5" height="15" rx="3.2" fill="#FDFDFD" stroke="#101112" stroke-width="1.2"/>
+      <rect x="44" y="5.2" width="3.2" height="11.6" rx="1.2" fill="#101112"/>
+      <rect x="41" y="1.4" width="2.4" height="2.2" rx=".6" fill="#101112"/>
+      <rect x="41" y="18.4" width="2.4" height="2.2" rx=".6" fill="#101112"/>
+    </svg>
+  </div>
+</main>
+
+<script>
+  /* Quick-action tabs, and forms that are not connected to anything yet. */
+  const openTab = (id) => {
+    document.querySelectorAll('.qa-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+    document.querySelectorAll('.qa-panel').forEach(p => p.classList.toggle('on', p.id === id));
+  };
+  document.querySelectorAll('.qa-tabs button').forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+  document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', () => openTab(a.dataset.open)));
+  document.querySelectorAll('form[data-demo]').forEach(f => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const note = f.querySelector('.qa-note') || f.parentElement.querySelector('.qa-note');
+    if (note) note.textContent = 'Preview only — this form is not connected yet.';
+  }));
+
+  /* Scroll-in. Classes are added here, so without JS everything is simply visible. */
+  const seenEls = document.querySelectorAll('.steps, .panel, .about-pic');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target; io.unobserve(el);
+      if (!el.classList.contains('rv')) { el.classList.add('seen'); return; }
+      el.classList.add('in');
+      setTimeout(() => el.classList.remove('rv', 'in'), 1100 + (+el.style.getPropertyValue('--i') || 0) * 80);
+    }), { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.site .sec-head > *, .site .cells, .about > div:last-child > *, .qa, .marquee, .ind-row, .steps > *, .cta-card, .panel, .logos, .sec-foot, .foot-top > *').forEach((el) => {
+      el.style.setProperty('--i', Math.min([...el.parentElement.children].indexOf(el), 6));
+      el.classList.add('rv'); io.observe(el);
+    });
+    seenEls.forEach((el) => { if (!el.classList.contains('rv')) io.observe(el); });
+    document.querySelectorAll('.panel').forEach((el) => new IntersectionObserver((es, o) => es.forEach((e) => {
+      if (e.isIntersecting) { el.classList.add('seen'); o.disconnect(); } }), { threshold: 0.3 }).observe(el));
+  } else seenEls.forEach((el) => el.classList.add('seen'));
+</script>
+
+<script>
+  /* The route. A truck drives the How-it-works line, runs down the right edge,
+     cuts back left along the top of Industries, runs down the left edge (lighting
+     each industry as it passes), cuts to the middle at Why Vefive, and there
+     splits into two planes that fly out to the edges and down to the bottom.
+     Every vertex of the route is pinned to a scroll position, so the vehicles
+     move with the page and horizontal legs get their own share of scroll. */
+  (() => {
+    const site = document.getElementById('site'), steps = document.querySelector('.steps');
+    const ind = document.getElementById('industries'), why = document.getElementById('why');
+    const sus = document.getElementById('sustainability');
+    if (!site || !steps || !ind || !why || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const svg = site.querySelector('.route'), truck = site.querySelector('.route-truck');
+    const lines = {}, tracks = {}, planes = {};
+    svg.querySelectorAll('.route-line').forEach(el => lines[el.dataset.k] = el);
+    svg.querySelectorAll('.route-track').forEach(el => tracks[el.dataset.k] = el);
+    site.querySelectorAll('.route-plane').forEach(el => planes[el.dataset.k] = el);
+    const rows = [...ind.querySelectorAll('.ind-row')];
+    const wide = matchMedia('(min-width: 992px)');
+    const R = 28, B1 = 0.7, B2 = 0.45;
+    let on = false, routes = {}, rowBands = [], xl = 0, sCur = null, raf = 0, last = 0, seaTop = Infinity, seaBot = Infinity;
+    const mode = { pl: '', pr: '' };
+
+    const relTop = (el) => { let y = 0; while (el && el !== site) { y += el.offsetTop; el = el.offsetParent; } return y; };
+    const relLeft = (el) => { let x = 0; while (el && el !== site) { x += el.offsetLeft; el = el.offsetParent; } return x; };
+
+    /* Orthogonal polyline -> path with rounded corners. */
+    function rounded(pts) {
+      let d = `M${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const [ax, ay] = pts[i - 1], [bx, by] = pts[i], [cx, cy] = pts[i + 1];
+        const ux = Math.sign(bx - ax), uy = Math.sign(by - ay), vx = Math.sign(cx - bx), vy = Math.sign(cy - by);
+        const sweep = ux * vy - uy * vx > 0 ? 1 : 0;
+        d += ` L${bx - ux * R} ${by - uy * R} A${R} ${R} 0 0 ${sweep} ${bx + vx * R} ${by + vy * R}`;
+      }
+      const [ex, ey] = pts[pts.length - 1];
+      return d + ` L${ex} ${ey}`;
+    }
+
+    /* pts: polyline; keys: scroll position at each vertex. */
+    function makeRoute(k, pts, keys) {
+      const d = rounded(pts);
+      tracks[k].setAttribute('d', d); lines[k].setAttribute('d', d);
+      const L = lines[k].getTotalLength();
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]));
+      for (let i = 1; i < keys.length; i++) keys[i] = Math.max(keys[i], keys[i - 1] + 30);
+      lines[k].style.strokeDasharray = L;
+      return { k, el: lines[k], L, cum, keys, scale: L / cum[cum.length - 1] };
+    }
+
+    function distAt(r, sc) {
+      const { keys, cum } = r;
+      if (sc <= keys[0]) return 0;
+      for (let i = 1; i < keys.length; i++) {
+        if (sc <= keys[i]) return (cum[i - 1] + (cum[i] - cum[i - 1]) * (sc - keys[i - 1]) / (keys[i] - keys[i - 1])) * r.scale;
+      }
+      return r.L;
+    }
+
+    function build() {
+      if (!wide.matches) { site.classList.remove('has-route'); on = false; rows.forEach(r => r.classList.remove('lit')); return; }
+      site.classList.add('has-route');
+      svg.setAttribute('width', site.offsetWidth); svg.setAttribute('height', site.offsetHeight);
+      const vh = innerHeight, top = site.getBoundingClientRect().top + scrollY;
+      const S = (y, b) => top + y - b * vh;
+      const sx = relLeft(steps), sw = steps.offsetWidth;
+      xl = sx - 32;
+      const xr = sx + sw + 32, xm = Math.round(sx + sw / 2);
+      const yLine = relTop(steps) + 28, yInd = relTop(ind), yWhy = relTop(why);
+      const kick = why.querySelector('.kicker');
+      const ys = Math.round(yWhy + 0.6 * ((kick ? relTop(kick) : yWhy + 120) - yWhy));
+      const yEnd = site.offsetHeight - 40;
+      const sMax = document.documentElement.scrollHeight - vh;
+
+      routes.main = makeRoute('main',
+        [[xl, yLine], [xr, yLine], [xr, yInd], [xl, yInd], [xl, yWhy], [xm, yWhy], [xm, ys]],
+        [S(yLine, B1), S(yLine, B2), S(yInd, B1), S(yInd, B2), S(yWhy, B1), S(yWhy, B2), S(ys, B2)]);
+      const sSplit = routes.main.keys[routes.main.keys.length - 1];
+      const branch = (k, xe) => makeRoute(k,
+        [[xm, ys], [xm, ys + R], [xe, ys + R], [xe, yEnd]],
+        [sSplit, sSplit + R, sSplit + R + 0.25 * vh, Math.max(sMax, sSplit + R + 0.25 * vh + 60)]);
+      routes.pl = branch('pl', xl); routes.pr = branch('pr', xr);
+      routes.split = sSplit;
+
+      if (sus) { seaTop = relTop(sus); seaBot = seaTop + sus.offsetHeight; }
+      rowBands = rows.map(r => { const t = relTop(r); return [r, t, t + r.offsetHeight]; });
+      on = true; sCur = null; kick_();
+    }
+
+    function place(el, r, d) {
+      const p = r.el.getPointAtLength(d);
+      const a = r.el.getPointAtLength(Math.max(0, d - 3)), b = r.el.getPointAtLength(Math.min(r.L, d + 3));
+      el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`;
+      r.el.style.strokeDashoffset = r.L - d;
+      return p;
+    }
+
+    function draw(sc) {
+      const dMain = distAt(routes.main, sc);
+      const p = place(truck, routes.main, dMain);
+      const split = sc > routes.split;
+      truck.style.opacity = split ? 0 : 1;
+      for (const k of ['pl', 'pr']) {
+        const d = distAt(routes[k], sc);
+        const q = place(planes[k], routes[k], d);
+        planes[k].style.opacity = split ? 1 : 0;
+        const m = q.y < seaTop ? 'is-plane' : q.y < seaBot ? 'is-ship' : 'is-truck';
+        if (m !== mode[k]) { planes[k].classList.remove('is-plane', 'is-ship', 'is-truck'); planes[k].classList.add(m); mode[k] = m; }
+      }
+      const onLeft = !split && Math.abs(p.x - xl) < 2;
+      for (const [row, t, b] of rowBands) row.classList.toggle('lit', onLeft && p.y >= t && p.y < b);
+    }
+
+    function tick(now) {
+      raf = 0;
+      if (!on) return;
+      const t = scrollY, dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+      last = now;
+      sCur = sCur === null ? t : sCur + (t - sCur) * (1 - Math.exp(-dt / 0.14));
+      if (Math.abs(t - sCur) < 0.3) sCur = t;
+      draw(sCur);
+      if (sCur !== t) raf = requestAnimationFrame(tick); else last = 0;
+    }
+    function kick_() { if (on && !raf) raf = requestAnimationFrame(tick); }
+
+    let pending = 0;
+    const rebuild = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(build); };
+    addEventListener('scroll', kick_, { passive: true });
+    addEventListener('resize', rebuild);
+    addEventListener('load', rebuild);
+    wide.addEventListener('change', rebuild);
+    new ResizeObserver(rebuild).observe(site);
+    if (document.fonts) document.fonts.ready.then(rebuild);
+    build();
+  })();
+</script>
+
+<script type="module">
+  import { createDriver }    from './js/scroll-driver.js?v=68';
+  import { initGlobe }       from './js/globe.js?v=68';
+  import { initDescent }     from './js/descent.js?v=68';
+  import { initTextScatter } from './js/text-scatter.js?v=68';
+  import { initMiniCursor }  from './js/cursor-mini.js?v=68';
+
+  const OUTRO = 0.9;
+  const ACTS = [
+    { name: 'orbit',   screens: 2.0 },
+    { name: 'descent', screens: 2.5 },
+    { name: 'clip2',   screens: 4.5 },
+    { name: 'clip3',   screens: 3.0 },
+    { name: 'clip4',   screens: 3.0 },
+    { name: 'outro',   screens: OUTRO },
+  ];
+  const TOTAL = ACTS.reduce((n, a) => n + a.screens, 0);
+
+  const journey = document.getElementById('journey');
+  const stage   = document.getElementById('stage');
+  const hud     = document.getElementById('hud');
+  if (new URLSearchParams(location.search).has('debug')) document.body.classList.add('debug');
+  journey.style.setProperty('--travel', TOTAL * 100 + 'vh');
+
+  const globe         = initGlobe(document.getElementById('globe'));
+  const descentCanvas = document.getElementById('descent');
+  const descent       = initDescent(descentCanvas);
+  let   descentLive   = true;
+  window.__globe = globe; window.__descent = descent;
+
+  /* ── Frame-based video scrub (Apple-style) ── */
+  const vidCanvas = document.getElementById('vidcanvas');
+  const vidCtx    = vidCanvas.getContext('2d');
+  vidCtx.imageSmoothingEnabled = true;
+  vidCtx.imageSmoothingQuality = 'high';
+  let   vidW = 0, vidH = 0, vidDpr = 1;
+
+  function resizeVidCanvas() {
+    vidDpr = Math.min(devicePixelRatio || 1, 2);
+    const r = vidCanvas.getBoundingClientRect();
+    vidW = r.width; vidH = r.height;
+    vidCanvas.width  = vidW * vidDpr;
+    vidCanvas.height = vidH * vidDpr;
+  }
+  new ResizeObserver(resizeVidCanvas).observe(vidCanvas);
+  resizeVidCanvas();
+
+  const CLIPS = [
+    { key: 'clip2', dir: 'video/frames2', count: 289, frames: [], loaded: 0 },
+    { key: 'clip3', dir: 'video/frames3', count: 193, frames: [], loaded: 0 },
+    { key: 'clip4', dir: 'video/frames4', count: 193, frames: [], loaded: 0 },
+  ];
+
+  // Preload all frames
+  for (const clip of CLIPS) {
+    clip.frames = new Array(clip.count);
+    for (let i = 0; i < clip.count; i++) {
+      const img = new Image();
+      img.src = `${clip.dir}/${String(i + 1).padStart(4, '0')}.jpg`;
+      img.onload = () => { clip.loaded++; };
+      clip.frames[i] = img;
+    }
+  }
+
+  let vidLive = false, lastExact = -1, lastClipIdx = -1, lastPix = 1;
+  let pixBlock = 1;
+  const small = document.createElement('canvas'), smallCtx = small.getContext('2d');
+  const SRC_W = 1280, SRC_H = 720;
+
+  function drawFrame(clipIdx, p) {
+    const clip = CLIPS[clipIdx];
+    if (clip.loaded < 1) return;
+
+    const exact = p * (clip.count - 1);
+    const idxA  = Math.min(Math.floor(exact), clip.count - 1);
+    const idxB  = Math.min(idxA + 1, clip.count - 1);
+    const blend = exact - idxA;
+
+    // Skip if nothing changed (quantised to 1/1000th to avoid wasted draws)
+    const quantised = Math.round(exact * 1000);
+    if (quantised === lastExact && clipIdx === lastClipIdx && pixBlock === lastPix) return;
+    lastExact   = quantised;
+    lastClipIdx = clipIdx;
+    lastPix     = pixBlock;
+
+    const imgA = clip.frames[idxA];
+    if (!imgA || !imgA.complete || !imgA.naturalWidth) return;
+
+    // Cover-fit: fill canvas, crop overflow
+    const canvasAR = vidW / vidH;
+    const srcAR    = SRC_W / SRC_H;
+    let sx = 0, sy = 0, sw = SRC_W, sh = SRC_H;
+    if (srcAR > canvasAR) {
+      sw = SRC_H * canvasAR;
+      sx = (SRC_W - sw) / 2;
+    } else {
+      sh = SRC_W / canvasAR;
+      sy = (SRC_H - sh) / 2;
+    }
+
+    const DW = vidW * vidDpr, DH = vidH * vidDpr;
+    /* While the film dissolves it is drawn small and scaled up unsmoothed, so
+       the picture itself breaks into the same blocks that drop out to white. */
+    const pix = pixBlock * vidDpr;
+    const pixel = pix > 1.01;
+    const ctx = pixel ? smallCtx : vidCtx;
+    const dw = pixel ? Math.max(1, Math.round(DW / pix)) : DW;
+    const dh = pixel ? Math.max(1, Math.round(DH / pix)) : DH;
+    if (pixel && (small.width !== dw || small.height !== dh)) { small.width = dw; small.height = dh; }
+
+    ctx.globalAlpha = 1;
+    ctx.drawImage(imgA, sx, sy, sw, sh, 0, 0, dw, dh);
+
+    // Blend next frame on top for sub-frame smoothness
+    if (blend > 0.005 && idxB !== idxA) {
+      const imgB = clip.frames[idxB];
+      if (imgB && imgB.complete && imgB.naturalWidth) {
+        ctx.globalAlpha = blend;
+        ctx.drawImage(imgB, sx, sy, sw, sh, 0, 0, dw, dh);
+        ctx.globalAlpha = 1;
+      }
+    }
+    if (pixel) {
+      vidCtx.imageSmoothingEnabled = false;
+      vidCtx.drawImage(small, 0, 0, dw, dh, 0, 0, DW, DH);
+      vidCtx.imageSmoothingEnabled = true;
+    }
+  }
+
+  function scrubFrames(P) {
+    let activeClip = -1, activeP = 0;
+    for (let i = 0; i < CLIPS.length; i++) {
+      const p = P[CLIPS[i].key];
+      if (p > 0 && p < 1) { activeClip = i; activeP = p; break; }
+    }
+
+    const shouldShow = activeClip >= 0;
+    if (shouldShow !== vidLive) {
+      vidLive = shouldShow;
+      vidCanvas.style.display = shouldShow ? 'block' : 'none';
+      if (shouldShow) resizeVidCanvas();
+      lastExact   = -1;
+      lastClipIdx = -1;
+    }
+
+    if (!shouldShow) return;
+    drawFrame(activeClip, activeP);
+  }
+
+  /* The film doesn't fade to white — it dissolves. The picture is pixelated to
+     a fine grid and each cell drops out to white at its own random moment
+     (with a light sweep from bottom-left), until the screen is clean white.
+     The cells live in a tiny mask canvas, one pixel per cell, which is then
+     scaled up unsmoothed — so tens of thousands of cells cost one draw. */
+  const whiteout = document.getElementById('whiteout');
+  const wctx = whiteout.getContext('2d');
+  const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+  const CELL = 1;
+  let th = null, img = null, cols = 0, rows = 0;
+  function layoutBlocks() {
+    const r = whiteout.getBoundingClientRect();
+    whiteout.width = Math.max(1, Math.round(r.width)); whiteout.height = Math.max(1, Math.round(r.height));
+    cols = Math.ceil(r.width / CELL); rows = Math.ceil(r.height / CELL);
+    mask.width = cols; mask.height = rows;
+    img = mctx.createImageData(cols, rows);
+    for (let i = 0; i < img.data.length; i += 4) { img.data[i] = img.data[i + 1] = 253; img.data[i + 2] = 253; }
+    th = new Uint8Array(cols * rows);
+    let seed = 11;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const sweep = (x / Math.max(1, cols - 1) + (1 - y / Math.max(1, rows - 1))) / 2;
+      th[y * cols + x] = Math.round(255 * (0.04 + 0.9 * (sweep * 0.25 + rand() * 0.75)));
+    }
+    if (lastWhite >= 0) drawBlocks(lastWhite);
+  }
+  function drawBlocks(w) {
+    pixBlock = w <= 0 ? 1 : Math.max(1, Math.min(CELL, 1 + w * 10 * (CELL - 1)));
+    wctx.clearRect(0, 0, whiteout.width, whiteout.height);
+    if (w <= 0 || !th) return;
+    if (w >= 1) { wctx.fillStyle = '#FDFDFD'; wctx.fillRect(0, 0, whiteout.width, whiteout.height); return; }
+    const d = img.data;
+    const wb = w * 255;
+    for (let i = 0, j = 3; i < th.length; i++, j += 4) d[j] = wb >= th[i] ? 255 : 0;
+    mctx.putImageData(img, 0, 0);
+    wctx.imageSmoothingEnabled = false;
+    wctx.drawImage(mask, 0, 0, cols, rows, 0, 0, cols * CELL, rows * CELL);
+  }
+  new ResizeObserver(layoutBlocks).observe(whiteout);
+  let lastWhite = -1;
+  const CLIP4_END = TOTAL - OUTRO;
+  const whiteAt = (scr) => ease(clamp((scr - (CLIP4_END - 3.0 * 0.45)) / (3.0 * 0.45)));
+  function paintWhiteout(P, rawScrolled) {
+    const w = Math.max(P.outro > 0 ? 1 : whiteAt(P._scrolled), whiteAt(rawScrolled));
+    const wR = Math.round(w * 1000) / 1000;
+    if (wR !== lastWhite) {
+      drawBlocks(wR); lastWhite = wR;
+    }
+    return wR;
+  }
+
+  /* Bar, top scrim and chapter chip all follow where we are in the film. */
+  const bar = document.getElementById('bar'), outro = document.getElementById('outro');
+  const chapters = document.getElementById('chapters'), chName = document.getElementById('ch-name');
+  const chLoad = document.getElementById('ch-load'), chBars = [...chapters.querySelectorAll('.ch-bars i')];
+  const CHAPTERS = [['descent', 'Approach'], ['clip2', 'Air'], ['clip3', 'Port'], ['clip4', 'Road']];
+  const FRAME_TOTAL = CLIPS.reduce((n, c) => n + c.count, 0);
+  let lastOutro = -1;
+  const formCM = document.getElementById('form-cm');
+  let barState = null, lastChO = -1, lastChName = '', lastLoad = '';
+  const lastF = CHAPTERS.map(() => -1);
+  function paintChrome(P, white) {
+    const film = P.orbit > 0.45 && white < 0.5;
+    const state = white >= 0.5 ? 'is-light' : film ? 'is-film' : '';
+    if (state !== barState) {
+      bar.classList.remove('is-light', 'is-film');
+      if (state) bar.classList.add(state);
+      stage.classList.toggle('is-film', film);
+      barState = state;
+    }
+    const o = Math.round(clamp((P.descent - 0.03) / 0.08) * clamp(1 - white * 3) * 100) / 100;
+    if (o !== lastChO) { chapters.style.opacity = o; lastChO = o; }
+    if (o <= 0) return;
+    let active = 0;
+    CHAPTERS.forEach(([act], i) => {
+      const f = Math.round(P[act] * 200) / 200;
+      if (f !== lastF[i]) { chBars[i].style.setProperty('--f', f); lastF[i] = f; }
+      if (P[act] > 0) active = i;
+    });
+    const name = `0${active + 1} / 04 — ${CHAPTERS[active][1]}`;
+    if (name !== lastChName) { chName.textContent = name; lastChName = name; }
+    const got = CLIPS.reduce((n, c) => n + c.loaded, 0);
+    const load = got >= FRAME_TOTAL ? '' : `Loading film ${Math.floor(got / FRAME_TOTAL * 100)}%`;
+    if (load !== lastLoad) { chLoad.textContent = load; lastLoad = load; }
+  }
+
+  const caps = [...document.querySelectorAll('.cap')].map(el => ({
+    el, act: el.dataset.act, in: +el.dataset.in, out: +el.dataset.out, lastO: -1, lastY: -999,
+  }));
+  function paintCaps(P) {
+    for (const c of caps) {
+      const t = (P[c.act] - c.in) / (c.out - c.in);
+      const o = t <= 0 || t >= 1 ? 0 : t < 0.16 ? ease(t / 0.16) : t > 0.84 ? ease((1 - t) / 0.16) : 1;
+      const oR = Math.round(o * 100) / 100, y = Math.round((1 - o) * 26);
+      if (oR !== c.lastO) { c.el.style.opacity = oR; c.lastO = oR; }
+      if (y !== c.lastY)  { c.el.style.transform = `translateY(${y}px)`; c.lastY = y; }
+      if (oR > 0) c.el.style.setProperty('--t', Math.round(clamp(t) * 200) / 200);
+    }
+  }
+
+  const timed = (sel) => [...document.querySelectorAll(sel)].map(el => ({
+    el,
+    in:  parseFloat(el.dataset.in),
+    out: parseFloat(el.dataset.out),
+    lastO: -1, lastY: -999,
+  }));
+  const paired = [...timed('.ach'), ...timed('.stm')];
+
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => t * t * (3 - 2 * t);
+  const clamp = (t) => Math.max(0, Math.min(1, t));
+
+  const IN = 0.30, OUT = 0.34;
+  const window_ = (t) =>
+    t <= 0 || t >= 1 ? 0
+      : t < IN       ? ease(t / IN)
+      : t > 1 - OUT  ? ease((1 - t) / OUT)
+      : 1;
+
+  const telemetry = document.getElementById('telemetry');
+  const telAlt    = document.getElementById('tel-alt');
+  let lastAlt = '', lastTelO = -1;
+
+  const ALT_TOP = 60, ALT_END = 1.8;
+  const altAt = (p2) => ALT_TOP * Math.pow(ALT_END / ALT_TOP, p2);
+  const fmtAlt = (km) =>
+    km >= 100 ? `${Math.round(km)} km`
+      : km >= 10 ? `${km.toFixed(1)} km`
+      : `${km.toFixed(2)} km`;
+
+  function paintTelemetry(p2) {
+    const o = p2 < 0.04 ? 0
+      : p2 < 0.14 ? ease((p2 - 0.04) / 0.10)
+      : p2 > 0.86 ? ease(Math.max(0, (0.96 - p2) / 0.10))
+      : 1;
+    const oR = Math.round(o * 100) / 100;
+    if (oR !== lastTelO) { telemetry.style.opacity = oR; lastTelO = oR; }
+    if (oR <= 0) return;
+    const txt = fmtAlt(altAt(p2));
+    if (txt !== lastAlt) { telAlt.textContent = txt; lastAlt = txt; }
+  }
+
+  function paintPairs(p2) {
+    const k = ease(Math.max(0, Math.min(1, (p2 - 0.40) / 0.32)));
+    const v = Math.round(lerp(253, 16, k));
+    stage.style.setProperty('--ink', `rgb(${v},${v},${v + 2})`);
+
+    for (const a of paired) {
+      const t = (p2 - a.in) / (a.out - a.in);
+      const o = window_(t);
+      const y = o > 0 ? Math.round(lerp(58, -58, ease(Math.max(0, Math.min(1, t))))) : 0;
+      const oR = Math.round(o * 100) / 100;
+      if (oR !== a.lastO) { a.el.style.opacity = oR; a.lastO = oR; }
+      if (y !== a.lastY)  { a.el.style.transform = `translateY(${y}px)`; a.lastY = y; }
+    }
+  }
+
+  initTextScatter({ tileSize:7, radius:150, strength:4.1,
+                    gravity:0.32, friction:0.90, spring:0.055 });
+  initMiniCursor();
+
+  const reveal = () => document.body.classList.add('ready');
+  requestAnimationFrame(reveal);
+  setTimeout(reveal, 400);
+
+  /* A second, slowly turning globe behind the network section. It only draws
+     while that section is on screen. */
+  const netCanvas = document.getElementById('netglobe');
+  const netGlobe = initGlobe(netCanvas, {
+    center: { x: 0.5, y: 0.5 }, radiusRatio: 0.44, fromView: { lon: 28, lat: 20 }, tilt: 0,
+    swing: 62 * Math.PI / 180, swingSpeed: 0.09, falloff: 170 * Math.PI / 180, floor: 0.34,
+    points: 22000, ukPoints: 6000,
+  });
+  let netRaf = 0;
+  const netTick = (now) => { netGlobe.render(now); netRaf = requestAnimationFrame(netTick); };
+  new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(netRaf);
+    if (e.isIntersecting) netRaf = requestAnimationFrame(netTick);
+  }).observe(netCanvas);
+
+  createDriver({ el: journey, tau: 0.17 })
+    .onFrame(({ u, now, target }) => {
+      const scrolled = u * TOTAL;
+
+      const P = {};
+      let start = 0;
+      for (const act of ACTS) {
+        P[act.name] = Math.max(0, Math.min(1, (scrolled - start) / act.screens));
+        start += act.screens;
+      }
+      const p1 = P.orbit, p2 = P.descent;
+
+      if (P.clip2 <= 0) { globe.setProgress(p1 + p2 * p2 * 8); globe.render(now); }
+
+      const live = p2 > 0 && P.clip2 <= 0;
+      if (live !== descentLive) {
+        descentLive = live;
+        descentCanvas.style.display = live ? 'block' : 'none';
+        if (live) descent.resize();
+      }
+      if (live) { descent.setProgress(p2); descent.render(); }
+
+      paintPairs(p2);
+      paintTelemetry(p2);
+
+      scrubFrames(P);
+      paintCaps(P);
+      P._scrolled = scrolled;
+      paintChrome(P, paintWhiteout(P, target * TOTAL));
+      /* The title forms out of grain, starting while the film is still
+         dissolving and finishing just after the screen turns white. */
+      const ko = Math.round((clamp((lastWhite - 0.8) / 0.2) * 0.55 + ease(clamp(P.outro / 0.35)) * 0.45) * 1000) / 1000;
+      if (ko !== lastOutro) {
+        outro.style.visibility = ko > 0 ? 'visible' : 'hidden';
+        outro.style.filter = ko >= 1 ? 'none' : 'url(#form)';
+        formCM.setAttribute('values', `0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 ${(-2.9 + ko * 1.9).toFixed(3)}`);
+        lastOutro = ko;
+      }
+
+      stage.style.setProperty('--p1', p1.toFixed(4));
+      stage.style.setProperty('--p2', p2.toFixed(4));
+
+      const anyVid = CLIPS.map(c => c.key).find(k => P[k] > 0 && P[k] < 1);
+      hud.textContent = anyVid
+        ? `${anyVid} ${P[anyVid].toFixed(2)}`
+        : `orbit ${p1.toFixed(2)} · descent ${p2.toFixed(2)}`;
+    })
+    .start();
+</script>
+</body>
+</html>

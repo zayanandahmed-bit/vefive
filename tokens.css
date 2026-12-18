@@ -1,0 +1,177 @@
+/**
+ * VEFIVE — DESIGN TOKENS
+ *
+ * Adapted from the United Carriers system (see UNITEDCARRIERS_COMPLETE_BUILD_SPEC.md §3).
+ * Structure is theirs — measured from source. Values are Vefive's.
+ *
+ * NOTE: fonts/web/fonts.css is loaded as a SEPARATE <link> in <head>, not via
+ * @import here. @import forces the browser to fully fetch+parse this file
+ * before it even discovers the import, then fetch the font file as a SECOND,
+ * serialized round trip — during which none of this file's own rules apply.
+ * That is a real flash-of-unstyled-content window on every page load (mixed
+ * case, fallback font, wrong size) until both requests resolve. Two parallel
+ * <link> tags remove the chain entirely. Do not put the @import back.
+ */
+
+:root {
+  /* ─── TYPE ──────────────────────────────────────────────────────────── */
+  --font--heading: "BT Steinhart", Arial, sans-serif;
+  --font--button:  "BT Steinhart Mono", ui-monospace, monospace;
+  --font--body:    "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  /* ─── CORE COLOUR ───────────────────────────────────────────────────── */
+  --m-black:   #101112;   /* slightly warm off-black. Never pure #000 */
+  --m-white:   #FDFDFD;
+
+  /* --primary is MOTION ONLY. It appears in text reveals and nowhere else.
+     Never a button fill, never a link colour, never a border. See spec §3.4. */
+  --primary:   #1B34FF;
+
+  /* --secondary is the physical accent: racking uprights in Act 4,
+     route lines, the CTA cursor. */
+  --secondary: #FF5A1F;
+
+  /* ─── SURFACES ──────────────────────────────────────────────────────── */
+  --bg--main:  var(--m-white);
+  --bg--sf-1:  #F4F4F4;
+  --bg--sf-2:  var(--m-black);
+
+  /* ─── CONTENT — opacity ladder on --m-black ─────────────────────────── */
+  --content--main:    var(--m-black);   /* 100% */
+  --content--sub:     #101112E0;        /*  88% */
+  --content--soft:    #101112B8;        /*  72% */
+  --content--note:    #10111266;        /*  40% */
+  --content--disable: #10111229;        /*  16% */
+
+  /* ─── BORDERS ───────────────────────────────────────────────────────── */
+  --border--bold:  #1011124D;   /* 30% */
+  --border--main:  #10111233;   /* 20% */
+  --border--light: #1011121A;   /* 10% */
+  --border--size:  max(1px, 0.1rem);
+
+  /* ─── LAYOUT — 16 columns, per UC ───────────────────────────────────── */
+  --container--column:     16;
+  --container--column-gap: 2rem;
+  --container--padding:    4rem;
+  --container--max-width:  100vw;
+  --container--width:      min(100vw, var(--container--max-width));
+  --container--one-column: calc(
+    (var(--container--max-width)
+      - ((var(--container--column) - 1) * var(--container--column-gap))
+      - (var(--container--padding) * 2)
+    ) / var(--container--column)
+  );
+
+  /* ─── MOTION — the easing law, spec §4.2 ────────────────────────────── */
+  /* scrubbed scroll animations: ease "none"  (set in GSAP, not here)
+     discrete entrances:         power2.out                              */
+  --ease--out:   cubic-bezier(0.22, 0.61, 0.36, 1);    /* ≈ power2.out */
+  --ease--inout: cubic-bezier(0.45, 0.05, 0.55, 0.95); /* ≈ sine.inOut */
+  --cursor--lerp: 0.15;
+}
+
+@media (max-width: 991px) { :root { --container--padding: 2.5rem; } }
+@media (max-width: 767px) { :root { --container--padding: 1.5rem; --container--column: 8; } }
+
+/* ─── BASE ────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg--main);
+  color: var(--content--main);
+  font-family: var(--font--body);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── TYPE SCALE ──────────────────────────────────────────────────────── */
+
+.heading {
+  font-family: var(--font--heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* THE hero rule — lines set so the caps almost touch, which is what makes a
+   multi-line headline read as one solid block.
+ *
+ * DERIVED FROM MEASUREMENT, then corrected against the real font:
+ *   United Carriers measured   cap-height 89.5px, baseline-to-baseline 92.5px
+ *   BT Steinhart cap ratio     0.804em   (measured in-browser, NOT assumed)
+ *   => font-size   = 89.5 / 0.804 = 111px   (111/1680 = 6.63vw)
+ *   => line-height = 92.5 / 111   = 0.83
+ *   => cap clearance ≈ 3px, matching the reference exactly.
+ *
+ * 0.83 is the FLOOR. BT Steinhart's caps occupy 0.804em, so anything below
+ * ~0.824 makes stacked lines physically collide. Do not reduce it. */
+.heading.h1 {
+  font-size: clamp(50px, 6.63vw, 111px);
+  line-height: 0.83;
+}
+
+.heading.h2 { font-size: clamp(38px, 4.1vw, 69px); line-height: 0.86; }
+.heading.h3 { font-size: clamp(28px, 2.8vw, 47px); line-height: 0.92; }
+.heading.h4 { font-size: clamp(22px, 2.0vw, 33px); line-height: 1.0; }
+
+@media (max-width: 767px) {
+  .heading.h1 { font-size: clamp(38px, 10.5vw, 52px); }
+}
+
+/* Every label, button, nav item, breadcrumb, meta key and footer heading.
+   This one rule does more for the site's perceived quality than any animation. */
+.label {
+  font-family: var(--font--button);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.txt      { font-family: var(--font--body); }
+.txt.lede { font-size: clamp(17px, 1.3vw, 21px); line-height: 1.5; color: var(--content--soft); }
+
+/* Same trap as .btn--primary above: --content--soft is an opacity ladder built
+   on --m-black, so a lede inside .on-dark renders near-black on near-black and
+   simply disappears. It must be re-declared at equal-or-higher specificity than
+   `.txt.lede`, which a page-level `.lede { color: ... }` is not. */
+.on-dark .txt.lede { color: #FDFDFDB8; }
+.on-dark .txt      { color: var(--m-white); }
+
+/* Two-tone headline device — first clause soft, second solid.
+   Used as WE MOVE FREIGHT. / WE OWN THE OUTCOME. on the reference. */
+.heading .soft { color: var(--content--disable); }
+
+/* ─── BUTTONS ─────────────────────────────────────────────────────────── */
+
+.btn {
+  font-family: var(--font--button);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: var(--border--size) solid var(--border--bold);
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: none;                 /* the custom cursor replaces it */
+  transition: background 0.3s var(--ease--out), color 0.3s var(--ease--out);
+}
+
+.btn--primary { background: var(--m-white); color: var(--m-black); border-color: transparent; }
+
+/* On dark sections the outline button inverts — but the primary button must
+   keep its dark label, so it is declared AFTER and at equal specificity.
+   (Declaring only `.on-dark .btn` made primary white-on-white.) */
+.on-dark .btn           { border-color: #FDFDFD4D; color: var(--m-white); }
+.on-dark .btn--primary  { background: var(--m-white); color: var(--m-black); border-color: transparent; }

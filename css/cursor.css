@@ -1,0 +1,104 @@
+/**
+ * VEFIVE — custom cursor styles
+ * Structure ported from United Carriers (spec §4.4).
+ */
+
+/* Hide the native cursor everywhere the custom one is active. */
+@media (min-width: 992px) {
+  .cursor-wrap.is-active ~ *,
+  body:has(.cursor-wrap.is-active) * { cursor: none !important; }
+}
+
+.cursor-wrap {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 100000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease--out);
+
+  /* THIS is why one cursor works over both black and white sections
+     without any per-section logic. */
+  mix-blend-mode: difference;
+}
+.cursor-wrap.is-active  { opacity: 1; }
+.cursor-wrap.is-hidden  { opacity: 0; }
+
+/* …but blending a FILLED disc is wrong. Difference-blending solid orange over
+   white type renders cyan and makes the label unreadable. So: blend the hairline
+   ring (which needs to invert over any background), and switch to normal the
+   moment the disc fills. */
+.cursor-wrap:has(.cursor-main.has-link) { mix-blend-mode: normal; }
+
+.cursor-main {
+  position: absolute;
+  top: 0; left: 0;
+  width: 34px; height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #FDFDFD;
+  background: transparent;
+  will-change: transform;
+  transition:
+    width      0.42s var(--ease--out),
+    height     0.42s var(--ease--out),
+    background 0.42s var(--ease--out),
+    border-color 0.42s var(--ease--out);
+}
+
+/* the centre dot */
+.cursor-main::after {
+  content: "";
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #FDFDFD;
+  transition: opacity 0.3s var(--ease--out);
+}
+.cursor-main.has-link::after { opacity: 0; }
+
+/* THE ORANGE DISC — 12rem on the reference */
+.cursor-main.has-link {
+  width: 120px; height: 120px;
+  background: var(--secondary);
+  border-color: transparent;
+}
+
+.cursor-txt {
+  font-family: var(--font--button);
+  font-size: 11px;
+  letter-spacing: 0.1em;      /* tighter than the 0.18em site label — it has to fit a 120px disc */
+  text-transform: uppercase;
+  color: #FDFDFD;
+  text-align: center;
+  max-width: 96px;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease--out);
+  pointer-events: none;
+}
+.cursor-main.has-link .cursor-txt { opacity: 1; }
+
+/* THE "GOO" — blurred trailing discs.
+   The reference uses filter: blur(2.5px) on cloned circles.
+   There is NO SVG goo filter anywhere on their site. */
+.cursor-trail { position: absolute; inset: 0; }
+
+.cursor-trail-item {
+  position: absolute;
+  top: 0; left: 0;
+  width: 74px; height: 74px;
+  margin: -37px 0 0 -37px;
+  border-radius: 50%;
+  background: var(--secondary);
+  filter: blur(2.5px);
+  will-change: transform, opacity;
+  transition: transform 0.6s var(--ease--out), opacity 0.6s var(--ease--out);
+}
+.cursor-trail-item.is-out { transform: scale(0.2); opacity: 0; }
+
+@media (max-width: 991px) { .cursor-wrap { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor-wrap { display: none; } }

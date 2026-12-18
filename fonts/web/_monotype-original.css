@@ -1,0 +1,50 @@
+/**
+ * @license
+ * MyFonts Webfont Build ID 3867246, 2020-12-16T11:57:38-0500
+ * 
+ * The fonts listed in this notice are subject to the End User License
+ * Agreement(s) entered into by the website owner. All other parties are 
+ * explicitly restricted from using the Licensed Webfonts(s).
+ * 
+ * You may obtain a valid license at the URLs below.
+ * 
+ * Webfont: BT Steinhart Regular Mono by BeauType
+ * URL: https://www.myfonts.com/collections/beautype-foundry
+
+ * Webfont: BT Steinhart Regular by BeauType
+ * URL: https://www.myfonts.com/collections/beautype-foundry
+
+ * Webfont: BT Steinhart Medium by BeauType
+ * URL: https://www.myfonts.com/collections/beautype-foundry
+
+ * Webfont: BT Steinhart Semi Bold by BeauType
+ * URL: https://www.myfonts.com/collections/beautype-foundry
+
+ * Webfont: BT Steinhart Bold by BeauType
+ * URL: https://www.myfonts.com/collections/beautype-foundry
+ 
+ * © 2026 MyFonts Inc. */
+
+
+  
+@font-face {
+  font-family: "BTSteinhartRegularMono";
+  src: url('webFonts/BTSteinhartRegularMono/font.woff2') format('woff2'), url('webFonts/BTSteinhartRegularMono/font.woff') format('woff');
+}
+@font-face {
+  font-family: "BTSteinhartMedium";
+  src: url('webFonts/BTSteinhartMedium/font.woff2') format('woff2'), url('webFonts/BTSteinhartMedium/font.woff') format('woff');
+}
+@font-face {
+  font-family: "BTSteinhartSemiBold";
+  src: url('webFonts/BTSteinhartSemiBold/font.woff2') format('woff2'), url('webFonts/BTSteinhartSemiBold/font.woff') format('woff');
+}
+@font-face {
+  font-family: "BTSteinhartBold";
+  src: url('webFonts/BTSteinhartBold/font.woff2') format('woff2'), url('webFonts/BTSteinhartBold/font.woff') format('woff');
+}
+@font-face {
+  font-family: "BTSteinhartRegular";
+  src: url('webFonts/BTSteinhartRegular/font.woff2') format('woff2'), url('webFonts/BTSteinhartRegular/font.woff') format('woff');
+}
+
